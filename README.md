@@ -62,3 +62,9 @@ H_m(x)H_m(y)=\sum_{0\le t\le m}\left(\prod_i\binom{m_i}{t_i}\right)B_t(x,y).
 $$
 
 Subtract the coefficient at $(k-1,k+1)$ from the coefficient at $(k,k)$ to recover the gap. The script checks every coefficient for the 11 sorted positive tuples with entries at most three and sum at most nine. It detects cyclicity by deleting each selected element and checking rank. Restricted unions may have empty classes. Sign estimates and the Lean implementation remain open.
+
+## A negative local coefficient
+
+Run `python checks/profile_counts.py` to compare the labelled enumeration with a second algorithm. In a class of size $t$, choose $a$ labels for the first set and $s$ of those for the intersection. All remaining labels outside the first set belong to the second. This gives class sizes $a,t-a+s$ with multiplicity $\binom{t}{a}\binom{a}{s}$. The program tests cyclicity from the occupied classes and multiplies the four weights.
+
+Both algorithms agree on all coefficients for the 35 sorted profiles with entries from zero through three. For $(1,3,3,3)$ the coefficients at $(2,2)$ and $(1,3)$ are 0 and 27. Their difference is **−27**. This is one union block. The graph's gap also includes contributions from smaller unions.

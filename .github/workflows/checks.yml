@@ -17,5 +17,6 @@ jobs:
         run: |
           python checks/proxy_counterexample.py
           python checks/union_pairs.py
+          python checks/profile_counts.py
           python checks/verify_extension_exact.py --max-a 6 --max-t 8 --max-n 4 --max-endpoint 12
           git diff --exit-code
