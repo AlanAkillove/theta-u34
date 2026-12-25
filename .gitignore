@@ -1,3 +1,9 @@
 .lake/
 __pycache__/
 *.pyc
+
+*.olean
+*.ilean
+/paper/*.aux
+/paper/*.log
+/paper/*.out

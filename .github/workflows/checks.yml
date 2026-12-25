@@ -15,8 +15,27 @@ jobs:
           python-version: '3.12'
       - name: Run reproducible checks
         run: |
-          python checks/proxy_counterexample.py
           python checks/union_pairs.py
           python checks/profile_counts.py
-          python checks/verify_extension_exact.py --max-a 6 --max-t 8 --max-n 4 --max-endpoint 12
+          python checks/check_central.py
+          python checks/check_routing.py
           git diff --exit-code
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          cd formalization
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Compile and audit the paired model
+        working-directory: formalization
+        run: python check.py
