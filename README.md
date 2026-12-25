@@ -51,18 +51,24 @@ python check.py
 | Split by the number of boundary sets | [Paired.split_local](formalization/Phases.lean) |
 | Central loss and restored multiplicity | [Central.central_recovery](formalization/ChainCoefficients.lean) |
 | Ordinary pair recovery and correction matching | [BoundaryChains.lean](formalization/BoundaryChains.lean) |
-| Signed mixed bound for four valid positions | [Central.mixed_signed](formalization/Slots.lean) |
-| Empty union class, all positive indices | [Paired.Band.empty_nonneg](formalization/Empty.lean) |
-| Interior phase for every profile | [Paired.Band.inside_nonneg](formalization/Inside.lean) |
-| Singleton union class, positive indices other than two | [Paired.Band.singleton_nonneg](formalization/MixedOne.lean) |
-| Conditional assembly for arbitrary sizes | [Paired.gap_of_layers](formalization/Layers.lean) |
+| Empty class and singleton cases | [Paired.small](formalization/Layers.lean) |
+| Reconstruction of all three signed phase sums | [Paired.Band.recover_rows](formalization/RowGrid.lean) |
+| Interior contribution on each row | [Paired.Band.row_pos](formalization/RowInterior.lean) |
+| Mixed contribution on each row | [Paired.Band.mixed_row](formalization/MixedBound.lean) |
+| First index and upper tail for arbitrary sizes | [Paired.Band.first_gap and tail_gap](formalization/Active.lean) |
+| Conditional assembly for arbitrary sizes | [Paired.Band.off_two_of_boundary](formalization/BoundaryGoal.lean) |
 
-**The remaining hypothesis is** `rows`. For unions in which all four
-sizes are at least two, it requires a decomposition that reproduces
-each of the three signed phase counts and proves the allocation bounds
-for every layer. The graph interpretation is given in the paper.
-The general theorem and the exact exceptional local value at index
-two have not been formalized in full.
+**The remaining hypothesis concerns pairs of boundary sets.**
+The labelled counts now determine explicit rows. Lean proves their
+reconstruction and the mixed loss bounds. On rows with at least one
+lower endpoint, the proof still needs the two-boundary loss bound
+in [pairBudget](formalization/BoundaryGoal.lean). The paper gives the
+graph interpretation and the exact exceptional value at index two.
+
+The Lean index parameter is one less than the tested index $j$.
+For arbitrary positive sizes the proof covers $j=1$ and
+$j>1+\sum_i(m_i-1)-\min_i(m_i-1)$. A boundary cyclic set cannot have
+nullity above the sum of the three largest local excesses.
 
 ## Independent finite checks
 
