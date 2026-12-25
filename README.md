@@ -27,6 +27,14 @@ still contribute to the global difference.
 
 ## What Lean checks
 
+**Proved for three arbitrary paths and one path of length one.**
+In the coefficient model, [Paired.short_class_gap](formalization/Layers.lean)
+proves the inequality at every positive index other than two whenever
+at least one class has size at most one. The other sizes are unbounded.
+For an empty class [Paired.empty_gap](formalization/Layers.lean) also
+covers index two. The [chain argument](formalization/CHAINS.md) explains
+why a singleton needs a separate proof.
+
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
@@ -44,14 +52,17 @@ python check.py
 | Central loss and restored multiplicity | [Central.central_recovery](formalization/ChainCoefficients.lean) |
 | Ordinary pair recovery and correction matching | [BoundaryChains.lean](formalization/BoundaryChains.lean) |
 | Signed mixed bound for four valid positions | [Central.mixed_signed](formalization/Slots.lean) |
-| Conditional assembly of the global inequality | [Paired.gap_of_layers](formalization/Layers.lean) |
+| Empty union class, all positive indices | [Paired.Band.empty_nonneg](formalization/Empty.lean) |
+| Interior phase for every profile | [Paired.Band.inside_nonneg](formalization/Inside.lean) |
+| Singleton union class, positive indices other than two | [Paired.Band.singleton_nonneg](formalization/MixedOne.lean) |
+| Conditional assembly for arbitrary sizes | [Paired.gap_of_layers](formalization/Layers.lean) |
 
-**Two proof obligations remain.** The parameter `small` covers unions
-with an empty class or singleton. The parameter `rows` requires a
-decomposition for larger unions. It must reproduce all three signed
-phase counts separately and justify the allocation bounds for every
-layer. The graph-to-matroid interpretation is given in the paper.
-Passing CI does not certify the full theorem.
+**The remaining hypothesis is** `rows`. For unions in which all four
+sizes are at least two, it requires a decomposition that reproduces
+each of the three signed phase counts and proves the allocation bounds
+for every layer. The graph interpretation is given in the paper.
+The general theorem and the exact exceptional local value at index
+two have not been formalized in full.
 
 ## Independent finite checks
 

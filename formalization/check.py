@@ -15,7 +15,7 @@ with TemporaryDirectory() as build:
     modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "UnionClass", "Product",
                "SupportSplit", "Convolution", "Factors", "Generating", "CentralPaths",
                "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Bands",
-               "Empty", "Inside", "Singleton", "Layers")
+               "Empty", "Inside", "Singleton", "Oriented", "MixedOne", "Layers")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:

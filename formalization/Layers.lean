@@ -1,6 +1,6 @@
 import Generating
 import Slots
-import Singleton
+import MixedOne
 
 namespace Central
 
@@ -134,25 +134,55 @@ theorem empty_gap (a b c d k : Nat) (zero : hasZero (a,b,c,d)) :
   rintro ⟨i,j,l,n⟩ nz
   exact Band.empty_nonneg i j l n k (empty_inherited _ _ zero nz)
 
+/-- Section 4, with no sign assumptions on any other union. -/
+theorem small (t : Profile) (k : Nat) (h : ¬ large t) (hk : k+1 ≠ 2) :
+    0 ≤ localGap t (k+1) := by
+  by_cases z : hasZero t
+  · rcases t with ⟨i,j,l,n⟩
+    exact Band.empty_nonneg i j l n k z
+  have one : hasOne t := by
+    unfold hasZero at z
+    unfold large at h
+    unfold hasOne
+    omega
+  exact Band.singleton_nonneg t k one hk
+
+theorem large_inherited (m t : Profile) (nz : weight m t ≠ 0) (h : large t) :
+    large m := by
+  rcases m with ⟨a,b,c,d⟩
+  rcases t with ⟨i,j,l,n⟩
+  simp only [large, weight] at *
+  have lim : i ≤ a ∧ j ≤ b ∧ l ≤ c ∧ n ≤ d := by
+    refine ⟨?_,?_,?_,?_⟩
+    · exact Nat.le_of_not_gt fun e => nz (by simp [choose_zero a i e])
+    · exact Nat.le_of_not_gt fun e => nz (by simp [choose_zero b j e])
+    · exact Nat.le_of_not_gt fun e => nz (by simp [choose_zero c l e])
+    · exact Nat.le_of_not_gt fun e => nz (by simp [choose_zero d n e])
+  omega
+
+/-- In particular, one path can have length one while the other
+three lengths are arbitrary. No allocation hypothesis is used. -/
+theorem short_class_gap (a b c d k : Nat) (hk : k+1 ≠ 2) (h : ¬ large (a,b,c,d)) :
+    0 ≤ (hCoeff a b c d (k+1) : Int) * hCoeff a b c d (k+1) -
+      (hCoeff a b c d k : Int) * hCoeff a b c d (k+2) := by
+  rw [convolution_gap]
+  apply weighted_on_support
+  intro t nz
+  exact small t k (fun ht => h (large_inherited _ _ nz ht)) hk
+
 theorem gap_of_layers (a b c d k : Nat) (hk : k+1 ≠ 2)
-    (singleton : ∀ t, ¬ hasZero t → hasOne t → k+1 ≠ 2 → 0 ≤ phaseGap .mixed t (k+1))
     (rows : ∀ t, large t → Decomposes t (k+1)) :
     0 ≤ (hCoeff a b c d (k+1) : Int) * hCoeff a b c d (k+1) -
       (hCoeff a b c d k : Int) * hCoeff a b c d (k+2) := by
   rw [convolution_gap]
   apply weighted_on_support
   intro t _
-  by_cases z : hasZero t
-  · rcases t with ⟨i,j,l,n⟩
-    exact Band.empty_nonneg i j l n k z
-  by_cases o : hasOne t
-  · exact singleton_of_mixed t k o (singleton t z o hk)
-  apply local_of_layers _ _ (rows t _)
-  unfold hasZero at z
-  unfold hasOne at o
-  unfold large
-  omega
+  by_cases h : large t
+  · exact local_of_layers _ _ (rows t h)
+  · exact small t k h hk
 
+#print axioms small
+#print axioms short_class_gap
 #print axioms empty_gap
 #print axioms local_of_layers
 #print axioms gap_of_layers
