@@ -1,70 +1,83 @@
 # Four paths and one exceptional index
 
-**Working draft · Computational evidence · Incomplete Lean 4 formalization**
+[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Layers.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-Take four internally disjoint paths between two vertices, with positive lengths
-$m_1,\ldots,m_4$. In the dual graphic matroid these lengths become the class
-sizes of a parallel extension of $U_{3,4}$. Count cyclic sets by their nullity
-to obtain $h_k$. The manuscript asks why the inequality
-$h_k^2 \ge h_{k-1} h_{k+1}$ can fail only at $k=2$ among positive indices.
+**Research draft 1.0 · 25 December 2026 · Partial Lean 4 formalization**
 
-The proposed proof groups ordered pairs of cyclic sets by their union,
-then stratifies by intersection size. It uses Schur coefficients and
-compensation between adjacent terms to control the resulting boundary cases.
-A complete description of the sign at index two is a separate question.
+For a graph made of four internally disjoint paths between two vertices,
+let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
+gives a proof of $h_k^2 \ge h_{k-1}h_{k+1}$ for every positive $k$ except
+possibly two. The sign at two depends on the path lengths.
 
-## Reproduce a finite calculation
+## The paired model
 
-Run from this directory with Python 3.12 and its standard library.
-
-```sh
-python checks/verify_extension_exact.py --max-a 6 --max-t 8 --max-n 4 --max-endpoint 12
-```
-
-The scan checks endpoint kernels and the extension step using exact arithmetic.
-In this box the extension test finds 14 listed instances for the first kernel,
-3 for the second and no negative Schur atoms for the third. Enlarging the box
-cannot establish the unbounded claim.
-
-## A test for the formalization
-
-The Lean project is under revision and is excluded from this snapshot.
-Four placeholders remain, including a statement contradicted by the following example.
-
-**Known false intermediate statement.** In UnionBlock
-the current proxy assigns a monomial of degree $\sum_i\tau_i$ to each profile.
-Its local gap is one exactly at that degree, so the proposed weighted sum is
-$\binom{\sum_i m_i}{k}$. At $(1,1,1,1)$ the true polynomial is $1+u$,
-giving gap 1 at index 1 while the proxy gives 4. The manuscript uses a
-bivariate enumerator of ordered pairs with prescribed union. Formalization
-must represent those pairs before attempting this identity.
-
-MainTheorem has three more
-placeholders, for the general branch and two ranges of the separate diagonal
-threshold. Its declarations allow zero sizes. The manuscript assumes positive
-sizes. The bounded branch uses sizes below 4 and indices below 7 except 2.
-Treat historical comments in the source as development notes. No general
-machine-checked result is claimed.
-
-AI tools assisted this research and repository preparation. The precise
-division of work remains to be documented.
-
-Run `python checks/proxy_counterexample.py` to reproduce the discrepancy in the current encoding.
-
-[Theta matroids series](https://github.com/AlanAkillove/theta-matroids) · [Shared definitions and counting formula](https://github.com/AlanAkillove/theta-matroids/blob/main/MATHEMATICS.md)
-
-## Counting both sets in a union
-
-Run `python checks/union_pairs.py`. Fix a labelled union with $t_i$ elements in each class. Let $B_t(x,y)$ count ordered pairs of cyclic sets covering exactly that union by their two nullities. Grouping by union gives
+In the dual matroid, $h_k$ counts cyclic sets of nullity $k$.
+For a fixed labelled union with class sizes $t$, let $U_t(y,z)$ record
+the two nullities of an ordered pair of cyclic sets with that union.
+Writing $H_m(u)=\sum_k h_k u^k$, grouping by union gives
 
 $$
-H_m(x)H_m(y)=\sum_{0\le t\le m}\left(\prod_i\binom{m_i}{t_i}\right)B_t(x,y).
+H_m(y)H_m(z)=\sum_{t\le m}\left(\prod_i\binom{m_i}{t_i}\right)U_t(y,z).
 $$
 
-Subtract the coefficient at $(k-1,k+1)$ from the coefficient at $(k,k)$ to recover the gap. The script checks every coefficient for the 11 sorted positive tuples with entries at most three and sum at most nine. It detects cyclicity by deleting each selected element and checking rank. Restricted unions may have empty classes. Sign estimates and the Lean implementation remain open.
+The paper compares the coefficients at $(k,k)$ and $(k-1,k+1)$.
+Only permutations of $(1,3,3,3)$ give a negative local difference,
+and only at $k=2$. The two counts there are 0 and 27. Other unions
+still contribute to the global difference.
 
-## A negative local coefficient
+## What Lean checks
 
-Run `python checks/profile_counts.py` to compare the labelled enumeration with a second algorithm. In a class of size $t$, choose $a$ labels for the first set and $s$ of those for the intersection. All remaining labels outside the first set belong to the second. This gives class sizes $a,t-a+s$ with multiplicity $\binom{t}{a}\binom{a}{s}$. The program tests cyclicity from the occupied classes and multiplies the four weights.
+Run the following with Python 3.12 and Lean 4.31.0. The checker builds
+all modules from source in a temporary directory using Lean's bundled
+libraries. Set the environment variable LEAN to select a specific executable.
 
-Both algorithms agree on all coefficients for the 35 sorted profiles with entries from zero through three. For $(1,3,3,3)$ the coefficients at $(2,2)$ and $(1,3)$ are 0 and 27. Their difference is **−27**. This is one union block. The graph's gap also includes contributions from smaller unions.
+~~~sh
+cd formalization
+python check.py
+~~~
+
+| Result | Entry point |
+|---|---|
+| Cyclicity and labelled ordered pairs | [BlockSum.lean](formalization/BlockSum.lean) |
+| Unconditional weighted gap identity | [Paired.convolution_gap](formalization/Generating.lean) |
+| Split by the number of boundary sets | [Paired.split_local](formalization/Phases.lean) |
+| Central loss and restored multiplicity | [Central.central_recovery](formalization/ChainCoefficients.lean) |
+| Ordinary pair recovery and correction matching | [BoundaryChains.lean](formalization/BoundaryChains.lean) |
+| Signed mixed bound for four valid positions | [Central.mixed_signed](formalization/Slots.lean) |
+| Conditional assembly of the global inequality | [Paired.gap_of_layers](formalization/Layers.lean) |
+
+**Two proof obligations remain.** The parameter `small` covers unions
+with an empty class or singleton. The parameter `rows` requires a
+decomposition for larger unions. It must reproduce all three signed
+phase counts separately and justify the allocation bounds for every
+layer. The graph-to-matroid interpretation is given in the paper.
+Passing CI does not certify the full theorem.
+
+## Independent finite checks
+
+Run from the repository root with Python 3.12 and assertions enabled.
+
+~~~sh
+python checks/union_pairs.py
+python checks/profile_counts.py
+python checks/check_central.py
+python checks/check_routing.py
+~~~
+
+The first two scripts compare labelled enumeration and occupancy counts,
+including all 35 sorted profiles with entries from zero through three.
+The third reconstructs 19,390 rows and checks the central bounds.
+The fourth tests 11,152 rows across 33 ordered profiles, comparing
+each phase separately. The samples overlap. No finite test is used to
+deduce an unbounded inequality.
+
+## Build the paper
+
+~~~sh
+cd paper
+pdflatex -no-shell-escape -halt-on-error Central.tex
+pdflatex -no-shell-escape -halt-on-error Central.tex
+~~~
+
+The draft has not been peer reviewed. AI tools assisted with the proof,
+writing, formalization and checks.

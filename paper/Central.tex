@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ct}{\mathcal D}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\II}{\mathcal I}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\MX}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\hypersetup{pdftitle={Four paths and one exceptional index},pdfauthor={Theta matroids project}}
+\title{Four paths and one exceptional index\\[3pt]
+\large Central coefficients of four-class union blocks}
+\author{Theta matroids project}
+\date{Research draft 1.0 \quad 25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the graphic matroid of a generalized theta graph with four paths,
+we prove log-concavity of the flat counts at every positive corank
+except possibly two. We group pairs of cyclic sets in the dual by
+their labelled union. Only unions with class sizes $1,3,3,3$ can give
+a negative central difference, and their contribution is exactly $-27$
+at index two. The proof uses the fact that the multiplicity in a product
+of three symmetric chains can increase by at most one at each step.
+\end{abstract}
+
+Larson's counterexample to log-concavity of flat counts has path
+lengths $(1,26,26,26)$~\cite{L}. Divoux, Larson, Lowen and Wang
+give the example $(1,25,26,26)$~\cite[Example~2.2]{DLLW}.
+We ask which indices can fail as all four lengths vary. Our argument
+leaves the sign at corank two open for a general choice of lengths.
+
+\section{Statement and reduction}
+Take four disjoint labelled classes of sizes $m_i$ and give a set meeting $r$
+classes rank $\min(r,3)$. A set is cyclic if every single deletion preserves
+rank. Thus it either meets every class or has no class of occupancy one.
+Its nullity is the sum of the local excesses $(x_i-1)_+$, plus one if
+all classes are occupied. Let $h_k$ count cyclic sets of nullity $k$ and
+$H(u)=\sum_k h_k u^k$. For a fixed labelled union with class sizes
+$t=(t_1,t_2,t_3,t_4)$ let $U_t(y,z)$ count ordered pairs $(X,Y)$ of cyclic
+sets with exactly that union, by their respective nullities. Write
+\[
+ \ct_k F=[y^kz^k]F-[y^{k-1}z^{k+1}]F,\qquad k\ge1.
+\]
+\begin{theorem}\label{main}
+For nonnegative integral class sizes $t_i$, $\ct_k U_t\ge0$ for every
+$k\ge1$ except $k=2$ and $t$ a permutation of $(1,3,3,3)$, when
+$\ct_2 U_t=-27$. Consequently $h_k^2\ge h_{k-1}h_{k+1}$ for $k\ne2$,
+$k\ge1$, for every four-class parallel extension of $U_{3,4}$.
+\end{theorem}
+Indeed grouping ordered pairs by their union gives
+\[
+ H(y)H(z)=\sum_{t\le m}\left(\prod_i\binom{m_i}{t_i}\right)U_t(y,z).
+\]
+For a graph consisting of four internally disjoint paths of positive
+lengths $m_i$, this model is the dual graphic matroid: complements
+of spanning trees pick one edge in each of three distinct paths.
+Complements of flats are cyclic in the dual, and the dual rank formula
+identifies nullity with corank of the flat. The inequality therefore
+concerns the reversed Whitney numbers of the second kind.
+
+In particular, the exceptional local value does not determine the global
+sign, since smaller unions also contribute.
+
+It suffices to prove the block assertion. All comparisons below are
+within a single total degree. A product of odd degree has no effect
+on any $\ct_k$.
+
+\section{Symmetric chains}
+Put $p=yz$, $s=y+z$, $M_r=y^r+z^r$ (so $M_0=2$),
+$C_r=\sum_{i=0}^r y^{r-i}z^i$, $C_{-1}=0$, and $\Sym F=F(y,z)+F(z,y)$. A chain of length $r$
+means $p^jC_r$, with the shift $j$ usually suppressed. In a fixed degree
+the chain coefficients are successive differences from the outside in.
+A symmetric row increasing weakly to its middle is therefore a
+nonnegative sum of chains. In even degree $2k$, $\ct_k$ counts precisely
+the chains of length zero, with signs and multiplicities. Direct
+multiplication gives
+\[
+ C_a C_b=\sum_{j=0}^{\min(a,b)}p^j C_{a+b-2j}.
+\]
+Thus products of nonnegative chain sums stay nonnegative in this basis.
+In particular $C_a C_b$ contains a length-zero chain exactly when $a=b$,
+with multiplicity one. Write $\mult_r(F)$ for the multiplicity of length
+$r$ in a homogeneous chain sum. For $b\ge2$, $M_b=C_b-pC_{b-2}$, so
+the central difference of $M_b F$ in even degree is
+$\mult_b(F)-\mult_{b-2}(F)$. For $b=0,1$ the factor itself is positive
+in the chain basis.
+
+\begin{lemma}[Three lengths]\label{three}
+Let $F=C_{n_1}C_{n_2}C_{n_3}$, $N=\sum n_i$, $b\ge2$ and $N+b$ even.
+If $M_b F$ has negative central difference then that difference is $-1$,
+and
+\[
+ \ell=(N-b+2)/2,\qquad 0\le\ell\le\min_i n_i.
+\]
+Increasing any $m$ of the three lengths by one yields a product $F^+$
+with $\mult_{b-2+m}(F^+)=\ell+1$.
+\end{lemma}
+\begin{proof}
+For $N-2j\ge0$, the multiplicity of length $N-2j$ is the number of
+integers in
+\[
+ [\max(0,j-n_3),\,\min(n_1,n_2,j,n_1+n_2-j)].
+\]
+Indeed, if the first join contracts $i$ times, the second must contract
+$j-i$ times. Thus $0\le i\le\min(n_1,n_2)$ and
+$0\le j-i\le\min(n_1+n_2-2i,n_3)$.
+The count can rise from $j-1$ to $j$ only if the upper endpoint rises
+and the lower one stays fixed. This requires $0\le j\le\min n_i$ and
+then the interval is $[0,j]$. Here counts at negative indices are zero.
+Apply this to $j=\ell$. The same interval remains $[0,\ell]$ after the
+increases, and the target length increases by $m$.
+\end{proof}
+
+\section{The local rows}
+Use $x=|X_i|$, $w=|Y_i|$ in a union class of size $t$, with
+$q=|X_i\cap Y_i|$. For now take $t\ge2$.
+Weight by $y^{(x-1)_+}z^{(w-1)_+}$. With both sides present the rows are
+\[
+ L_0=\frac{s^t-y^t-z^t}{p},\qquad L_1=t s^{t-1},\qquad
+ L_q=\binom tq p^{q-1}s^{t-q}\quad(q\ge2).
+\]
+Choose the common labels and divide the others between the two sides.
+Each row is a nonnegative chain sum by binomial symmetry and monotonicity.
+Rows 0 and 1 have degrees $d=t-2,t-1$, respectively, and outer chain
+$t C_d$. For $t=2$ row 0 is the constant 2.
+The two missing-side choices have weights $y^{t-1},z^{t-1}$.
+
+In a present-present row let $B_q$ impose $x\ge2$ and $R_q$ impose
+$x,w\ge2$. For $q=0,1$,
+\[
+ B_q=L_q-tz^d,\qquad R_q=L_q-tM_d.
+\]
+The second formula has one exception: $R_0=0$ at $t=2$, since the two
+forbidden ends coincide. For $q\ge2$ take $B_q=R_q=L_q$.
+For $d\ge1$, removing both extremal monomials of the outer chain
+leaves $C_d-M_d=p C_{d-2}$. Thus all $R_q$ are nonnegative chain sums. We use bars to sum over $q$ and
+subscripts on class sizes when needed.
+
+\section{A zero or a singleton}
+If one class is empty, both sets are boundary sets. No local count may be
+one. The local factor for $t\ge2$ is $\bar R+M_{t-1}$.
+In degree $t-1$ the coefficients are those of $t s^{t-1}$ with the
+two ends replaced by 1. Thus this factor is a nonnegative chain sum.
+Sizes zero and one give 1 and 0 respectively.
+
+Suppose now that one class has size one and the others are positive.
+The three possible memberships of the distinguished label give
+\[
+ U_t=p\prod I_i+\Sym\left(y\prod O_i\right),
+\]
+where products run over the three other classes, $I$ requires both
+sides present, and $O$ requires $x\ge1$, $w\ne1$.
+For $t=1$, $I=O=1$. Otherwise $I=\bar L$, and the rows of $O$ are
+$L_0-ty^{t-2}$, $L_1-(t-1)y^{t-1}$ and $L_q$ for $q\ge2$.
+Here the empty-$Y$ choice was included in row 1. The first row vanishes
+at $t=2$.
+
+Each oriented row $L-\alpha y^d$ with $d\ge1$ splits as
+$(L-\alpha C_d)+\alpha z C_{d-1}$. Expand the product. For zero, one,
+two or three directed terms the outside factor is respectively
+$s,2p,ps,pM_2$. The last factor can only cause a problem when all three
+remaining lengths are zero: indeed $M_2 C_1=C_3$ and
+$M_2 C_n=C_{n+2}+p^2 C_{n-2}$ for $n\ge2$.
+A zero-length directed term is either $3z$ from size 3, row 0, or $z$
+from size 2, row 1. In the latter case that same row also contains the
+core $C_1$. Replacing one such $z$ by $C_1$ gives the same weight times
+$ps C_1$, cancelling the negative central term of $pM_2$. This uses a
+distinct term of the same row tuple and only one choice is needed.
+The sole remaining case consists of three $3z$ terms. Here the lowest
+degree of $p\prod I_i$ is 5, and the entire degree-four row is $27pM_2$.
+This proves the claimed exception.
+
+\section{Four classes of size at least two}
+Call a set interior if all four classes are occupied, boundary otherwise.
+Split $U_t=\II+\MX+\BB$ according as zero, one or two sets are boundary.
+The interior product $\II=p\prod\bar L_i$ is a sum of rows
+\[
+ P(q)=p\prod_i L_{i,q_i}.
+\]
+For a fixed row vector $q$, let $Z=\{i:q_i=0\}$ and let $e$ count the
+indices in $Z$ of size 2. A chain tuple of this row is a choice of one
+chain from each factor, with lengths $r_i$, product weight $W$ and
+central multiplicity $D=\mult_0(\prod_i C_{r_i})$.
+It provides $WD$ units of central coefficient. We can subdivide a chain
+weight into nonnegative parts. Bounds by a fixed fraction of $WD$ then
+sum to the same fraction of the whole row, even if a different
+subdivision is used in another argument.
+
+We assign each boundary contribution to a row $q$ of the same degree.
+For even rows we will prove the following upper bounds on negative
+central contributions, relative to the central coefficient of $P(q)$:
+\[
+\begin{array}{c|cc}
+ &\MX&\BB\\\hline
+e=0&2/3&1/3\\
+e=1&1/2&1/2\\
+e\ge2&0&1/2
+\end{array}
+\]
+Positive contributions may always be discarded.
+
+\subsection{One boundary set}
+Fix an order of the classes and suppose $X$ is boundary and $Y$ interior.
+Mark the first class $i$ missed by $X$, of size $a$. Include the
+reversed orientation by symmetry. The missing class gives $z^{a-1}$
+and the interior $Y$ gives $z$. Assign this class to row 0. In a later
+class the empty-$X$ choice can be merged with row 1 because they
+have the same degree. Earlier classes forbid that choice. Thus the
+contribution for a fixed $q$ is exactly
+\[
+ \sum_{i\in Z}\Sym\left(z^{t_i}\prod_{j\ne i}
+    (L_{j,q_j}-\kappa_j z^{d_j})\right),
+\]
+where $\kappa_j=t_j$ for row 0, $t_j$ or $t_j-1$ for row 1 according
+as $j<i$ or $j>i$, and zero for higher rows. Here $d_j$ is the row
+degree. The degree agrees with $P(q)$ because $2+(t_i-2)=t_i$.
+This is a disjoint partition by the first missed class.
+
+For a passive class with $d_j\ge1$ the replacement of the marked part
+$\kappa_j C_{d_j}$ is $\kappa_j y C_{d_j-1}$, leaving all other chains
+unchanged. For row 1 split the outer weight into $t_j-1$ and 1 in
+advance, so every first-miss choice uses the same subdivision. A passive
+row 0 of size 2 instead vanishes. The endpoint $i$ uses only its outer
+chain of length $a-2$ and coefficient $a$.
+
+For a fixed chain tuple, let $m$ be the number of directed passive
+choices and $n_j$ their resulting lengths, including unchanged lengths
+for the other passive classes. The term to test has weight $W/a$
+and, up to a power of $p$, is
+\[
+ M_{|a-m|}\prod_{j\ne i} C_{n_j}.
+\]
+Indeed $\Sym(z^a y^m)=p^{\min(a,m)}M_{|a-m|}$. Since $a\ge2$ and
+$m\le3$, a negative centre requires $b=a-m\ge2$.
+The $a$ copies of the outer endpoint chain in $P(q)$ correspond
+to just one missing-side choice. Lemma~\ref{three} bounds the loss by $W/a$ and gives
+$D=\ell+1$: restoring the $m$ lengths gives multiplicity $\ell+1$
+at $b-2+m=a-2$, precisely the length paired with the endpoint.
+
+If $e\ge2$ all terms vanish. If $e=1$ only the size-two endpoint is
+possible, and the loss is at most $WD/2$.
+Now take $e=0$. In row 1 the $t_j-1$ copies are always directed,
+and the remaining copy is directed exactly when $j<i$. Thus for
+each fixed subdivided tuple and endpoint there is at most one charge.
+Each costs at most $W/3$ since $a\ge3$. For $D\ge2$ even four
+charges cost at most $4W/3\le 2WD/3$. For $D=1$ a charge requires
+$\ell=0$, hence $r_i=\sum_{j\ne i}r_j$. Each charging endpoint
+therefore accounts for half the total length, which is positive
+since $r_i=a-2>0$. There are at most two such endpoints, giving
+the required $2W/3$. For $D=0$ no charge is possible.
+This proves the mixed bounds.
+
+\subsection{Two boundary sets: the allocation}
+Each side misses at least one class, and the two missed sets are
+disjoint. Write $\bar T_t$ for the sum of the rows $T_q$ in a class of size $t$.
+For a configuration with $u$ classes only on one side and
+$v$ only on the other, give each oppositely oriented pair of classes
+the share $1/(uv)$. Fix such an unordered pair, of sizes $a\le b$,
+and write $c,d$ for the remaining sizes. Put
+\[
+ T_0=R_0,\qquad T_1=R_1+\tfrac12M_{t-1},\qquad T_q=L_q\quad(q\ge2).
+\]
+For either orientation of the fixed pair, its passive factor is
+\[
+ \bar T_c\bar T_d+\tfrac1{12} M_{c+d-2}.
+\]
+Indeed the shares with neither or one additional endpoint are $1$
+or $1/2$. With two additional endpoints they are $1/4$ for opposite
+directions and $1/3$ for equal directions. The difference $1/12$
+accounts exactly for the final term. After both orientations are
+included the factor is multiplied by $p^{a-1}M_{b-a}$.
+
+\subsection{Ordinary pair terms}
+Assign the distinguished pair to rows $0,0$ and keep the row indices
+on the two $T$ factors. This preserves degree. In a passive row of
+degree $d'$ the transition $L\to T$ replaces a portion of the outer
+chain $C_{d'}$ by $p C_{d'-2}$, since $C_{d'}-M_{d'}=pC_{d'-2}$
+for $d'\ge1$. The portion has weight $t$ for row 0, $t-1/2$ for row 1,
+and zero otherwise. Length one gives zero upon replacement. A passive
+row 0 of size 2 vanishes outright. Use this same subdivision in all
+ordinary pair terms.
+
+Write $\delta=b-a$. For a choice of passive chains, call their original
+lengths $r,s'$ and their new lengths $r',s''$. Write $m$ for the number
+of shortenings by two. The signed term is a positive scalar times
+$M_\delta C_{r'} C_{s''}$ up to a power of $p$. It has negative centre
+only if
+\[
+ \delta\ge2,\qquad r'+s''=\delta-2.
+\]
+Indeed the lengths in the two-chain product form a step-two interval
+with multiplicity one, so only the top of this interval can give a
+loss. The loss is one times the passive weight.
+
+If $m\ge1$, use the two outer chains $C_{a-2},C_{b-2}$ of the
+distinguished pair. Their product contains length $\delta$.
+So does $C_r C_{s'}$: for $m=1$ the sum of the lengths is $\delta$,
+and for $m=2$ it is $\delta+2$ with both lengths at least two.
+The whole tuple therefore has $D\ge1$, at cost at most $W/(ab)$.
+
+If $m=0$, use $C_{a-2}$ and the first inner chain $p C_{b-4}$
+of $L_{b,0}$. Its coefficient is
+$\lambda_b=\binom b2-b=b(b-3)/2$. Both pair products contain
+length $\delta-2$, so $D\ge1$ and the cost is $W/(a\lambda_b)$.
+After stripping all powers of $p$, the midpoint of the restoring
+tuple is $b-4$ for $m=0$ (the inner chain contributes an extra $p$)
+and $b-3+m$ for $m\ge1$, by $r+s'=\delta-2+2m$.
+For a fixed distinguished pair these assignments never collide:
+the two rules use different chains at $b$, and the passive choices
+are retained with their subdivision labels.
+
+If $e=0$, any charging pair has $a\ge3$, $b\ge5$ and $\lambda_b\ge b$.
+Thus each pair costs at most $WD/15$. Five such pairs cost at most
+$WD/3$. If all six are eligible, the sorted sizes are at least
+$3,5,7,9$ since every difference must be at least two. In that case
+$\sum_{i<j}1/(t_i t_j)\le 1/15+5/21<1/3$.
+If $e\ge2$ there is no ordinary loss: either a passive factor vanishes
+or the two distinguished sizes are both 2.
+
+Suppose $e=1$. Every charging pair must contain that size-two class,
+so there are at most three pairs. For a tuple with some positive
+length, the cost per pair is at most $WD/8$: for $m\ge1$ use $b\ge4$,
+and for $m=0$ use $b\ge5$, since $b=4$ would force all four lengths
+to be zero. For the all-zero tuple, only $m=0$, $b=4$ can charge, at
+cost $W/4$ per pair. One or two such charges fit in $W/2$.
+If there are three, the row has sizes $(2,4,4,4)$ up to order and
+all indices are zero. Move the third charge to the tuple obtained by
+replacing two of the three length-zero chains of size 4 by outer chains.
+The new lengths are $0,2,2,0$ up to order, so $D=1$, and the weight
+is $4W$ because $L_{4,0}=4C_2+2p$. Its ordinary charge is at most
+$3(4W)/8$, leaving $(4W)/8$ within the half-budget, more than the
+required $W/4$. There is only one all-zero tuple here.
+This transfer is within a single homogeneous row.
+
+\subsection{The remaining equal-direction correction}
+Assign the term
+\[
+ \tfrac1{12}p^{a-1} M_\delta M_g,\qquad g=c+d-2,
+\]
+to rows $1,1,0,0$ at $a,b,c,d$ respectively. This preserves degree.
+A row receives at most one such correction, and then at most one
+ordinary pair can charge it. Since
+$M_\delta M_g=M_{\delta+g}+p^{\min(\delta,g)}M_{|\delta-g|}$,
+a loss requires $\delta+g=2$ or $|\delta-g|=2$, and costs at most
+$2/12$ in absolute units.
+
+If $\delta=g-2$, including $\delta+g=2$ since $g\ge2$, the outer
+chains of lengths $a-1,b-1,c-2,d-2$ pair at length $g-2$.
+If $\delta=g+2$, use the second inner chain of $L_{b,1}$ of length
+$b-5$ instead. Here $b\ge6$, its coefficient
+$b(b-1)(b-4)/2$ is at least $b$, and $(b-5)-(a-1)=g-2$.
+Either way the central coefficient of the interior row is at least
+$abcd\ge16$. Hence the loss uses at most $1/96$ of that coefficient.
+For $e=0$ this fits with $1/15$, and for $e\ge2$ it fits alone.
+For $e=1$ the only ordinary pair would contain the size-two class,
+so the per-pair bound is at worst $1/4$ and no transfer is needed.
+The exceptional transfer used four indices zero and so never
+interacts with this correction. This proves the table for all row vectors.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Each interior row has nonnegative central difference. The two shares
+of its central coefficient used above sum to at most one. Adding the
+assigned mixed and boundary terms therefore preserves nonnegativity.
+The zero and singleton arguments account for all remaining profiles.
+The union identity now gives the global assertion.
+\end{proof}
+
+\paragraph{Why the exceptional sign occurs.}
+One can also see the number 27 without chain notation. A union of size
+ten with total nullity four forces disjoint sets of rank three each,
+since the ranks sum to at most six. The side containing the singleton
+label must meet all four classes. The other side must then meet all three
+remaining classes, using at least two labels in each, so it uses exactly
+two in each. There are $3^3$ ways to pick the labels left for the first
+side. The two nullities are one and three, and neither can be two.
+Thus the off-centre count is 27 while the central count vanishes.
+
+\noindent\textit{Scope.} The proof controls the central coefficient only.
+It does not require positivity of every Schur coefficient of each
+intermediate kernel, and it does not classify the global sign at defect two.
+
+\paragraph{Verification status.}
+This research draft has not been peer reviewed. A separate Lean 4
+development checks the union identity, the three-chain recovery
+argument and several allocation bounds under explicit hypotheses.
+The derivation of all these hypotheses from the labelled union model
+and the full theorem remain open in Lean. AI tools assisted with
+proof development, drafting and verification.
+
+\begin{thebibliography}{9}
+\bibitem{L} Matt Larson.
+\emph{Counterexamples to two conjectures about matroids}.
+\href{https://arxiv.org/abs/2607.02208}{arXiv:2607.02208} (2026).
+\bibitem{DLLW} Alexander Divoux, Matt Larson, Chayim Lowen and Shouda Wang.
+\emph{Matroid flat counts can have many peaks}.
+\href{https://arxiv.org/abs/2608.07342}{arXiv:2608.07342} (2026).
+\end{thebibliography}
+\end{document}
