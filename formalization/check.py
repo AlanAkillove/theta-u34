@@ -14,7 +14,8 @@ with TemporaryDirectory() as build:
     env["LEAN_PATH"] = build
     modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "UnionClass", "Product",
                "SupportSplit", "Convolution", "Factors", "Generating", "CentralPaths",
-               "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Layers")
+               "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Bands",
+               "Empty", "Inside", "Singleton", "Layers")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:

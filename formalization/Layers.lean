@@ -1,6 +1,6 @@
 import Generating
 import Slots
-import Phases
+import Singleton
 
 namespace Central
 
@@ -97,26 +97,63 @@ theorem local_of_layers (t : Profile) (k : Nat) (h : Decomposes t k) :
 def large (t : Profile) : Prop :=
   2 ≤ t.1 ∧ 2 ≤ t.2.1 ∧ 2 ≤ t.2.2.1 ∧ 2 ≤ t.2.2.2
 
+theorem weighted_on_support (m : Profile) (ts : List Profile) (f : Profile → Int)
+    (ok : ∀ t, weight m t ≠ 0 → 0 ≤ f t) : 0 ≤ weighted m ts f := by
+  induction ts with
+  | nil => exact Int.le_refl _
+  | cons t ts ih =>
+    change 0 ≤ weight m t * f t + _
+    apply Int.add_nonneg _ ih
+    by_cases z : weight m t = 0
+    · simp [z]
+    have hw : 0 ≤ weight m t := by
+      rcases m with ⟨a,b,c,d⟩
+      rcases t with ⟨i,j,l,n⟩
+      exact Int.natCast_nonneg _
+    exact Int.mul_nonneg hw (ok t z)
+
+theorem empty_inherited (m t : Profile) (zero : hasZero m)
+    (nz : weight m t ≠ 0) : hasZero t := by
+  rcases m with ⟨a,b,c,d⟩
+  rcases t with ⟨i,j,l,n⟩
+  simp only [hasZero, weight] at *
+  apply Classical.byContradiction
+  intro h
+  rcases zero with e|e|e|e
+  · exact nz (by simp [choose_zero a i (by omega)])
+  · exact nz (by simp [choose_zero b j (by omega)])
+  · exact nz (by simp [choose_zero c l (by omega)])
+  · exact nz (by simp [choose_zero d n (by omega)])
+
+/-- All positive indices, including index two, for the padded model. -/
+theorem empty_gap (a b c d k : Nat) (zero : hasZero (a,b,c,d)) :
+    0 ≤ (hCoeff a b c d (k+1) : Int) * hCoeff a b c d (k+1) -
+      (hCoeff a b c d k : Int) * hCoeff a b c d (k+2) := by
+  rw [convolution_gap]
+  apply weighted_on_support
+  rintro ⟨i,j,l,n⟩ nz
+  exact Band.empty_nonneg i j l n k (empty_inherited _ _ zero nz)
+
 theorem gap_of_layers (a b c d k : Nat) (hk : k+1 ≠ 2)
-    (small : ∀ t, ¬ large t → k+1 ≠ 2 → 0 ≤ localGap t (k+1))
+    (singleton : ∀ t, ¬ hasZero t → hasOne t → k+1 ≠ 2 → 0 ≤ phaseGap .mixed t (k+1))
     (rows : ∀ t, large t → Decomposes t (k+1)) :
     0 ≤ (hCoeff a b c d (k+1) : Int) * hCoeff a b c d (k+1) -
       (hCoeff a b c d k : Int) * hCoeff a b c d (k+2) := by
   rw [convolution_gap]
-  generalize profiles (a,b,c,d) = ts
-  induction ts with
-  | nil => exact Int.le_refl _
-  | cons t ts ih =>
-    change 0 ≤ weight (a,b,c,d) t * localGap t (k+1) + _
-    have hw : 0 ≤ weight (a,b,c,d) t := by
-      rcases t with ⟨i,j,l,n⟩
-      exact Int.natCast_nonneg _
-    apply Int.add_nonneg _ ih
-    apply Int.mul_nonneg hw
-    by_cases h : large t
-    · exact local_of_layers _ _ (rows t h)
-    · exact small t h hk
+  apply weighted_on_support
+  intro t _
+  by_cases z : hasZero t
+  · rcases t with ⟨i,j,l,n⟩
+    exact Band.empty_nonneg i j l n k z
+  by_cases o : hasOne t
+  · exact singleton_of_mixed t k o (singleton t z o hk)
+  apply local_of_layers _ _ (rows t _)
+  unfold hasZero at z
+  unfold hasOne at o
+  unfold large
+  omega
 
+#print axioms empty_gap
 #print axioms local_of_layers
 #print axioms gap_of_layers
 end Paired
