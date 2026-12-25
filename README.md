@@ -52,3 +52,13 @@ division of work remains to be documented.
 Run `python checks/proxy_counterexample.py` to reproduce the discrepancy in the current encoding.
 
 [Theta matroids series](https://github.com/AlanAkillove/theta-matroids) · [Shared definitions and counting formula](https://github.com/AlanAkillove/theta-matroids/blob/main/MATHEMATICS.md)
+
+## Counting both sets in a union
+
+Run `python checks/union_pairs.py`. Fix a labelled union with $t_i$ elements in each class. Let $B_t(x,y)$ count ordered pairs of cyclic sets covering exactly that union by their two nullities. Grouping by union gives
+
+$$
+H_m(x)H_m(y)=\sum_{0\le t\le m}\left(\prod_i\binom{m_i}{t_i}\right)B_t(x,y).
+$$
+
+Subtract the coefficient at $(k-1,k+1)$ from the coefficient at $(k,k)$ to recover the gap. The script checks every coefficient for the 11 sorted positive tuples with entries at most three and sum at most nine. It detects cyclicity by deleting each selected element and checking rank. Restricted unions may have empty classes. Sign estimates and the Lean implementation remain open.
