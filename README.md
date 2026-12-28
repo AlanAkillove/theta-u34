@@ -13,6 +13,31 @@ possibly two. The sign at two depends on the path lengths.
 
 School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China
 
+## Which lengths fail at two?
+
+[Critical.failure_iff](formalization/SymmetricGap.lean) decides all four
+positive lengths. Write $x,y,z,m$ for their elementary symmetric functions
+in order, so $m=abcd$. There are explicit integer polynomials $A,B,C$
+in $x,y,z$ with $A>0$ and
+
+$$
+576(h_2^2-h_1h_3)=Am^2-Bm+C.
+$$
+
+Failure occurs exactly when $(2Am-B)^2 < B^2-4AC$.
+This is an interval for the product at fixed $x,y,z$. Changing one length
+usually changes all four invariants. The test does not assume monotonicity
+in a single path length.
+
+[Critical.two_edge_failure](formalization/TwoEdge.lean) gives a sharp
+threshold for $(n,n,n,2)$. All indices are log-concave through $n=32$.
+From $n=33$ onwards, only corank two fails.
+
+~~~sh
+python checks/critical.py 32 32 32 2
+python checks/critical.py 33 33 33 2
+~~~
+
 ## The paired model
 
 In the dual matroid, $h_k$ counts cyclic sets of nullity $k$.
@@ -69,7 +94,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 63 modules and audits 140 dependency reports,
+The checker compiles 65 modules and audits 146 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -143,13 +168,15 @@ python checks/union_pairs.py
 python checks/profile_counts.py
 python checks/check_central.py
 python checks/check_routing.py
+python checks/critical.py
 ~~~
 
 The first two scripts compare labelled enumeration and occupancy counts,
 including all 35 sorted profiles with entries from zero through three.
 The third reconstructs 19,390 rows and checks the central bounds.
 The fourth tests 11,152 rows across 33 ordered profiles, comparing
-each phase separately. The samples overlap. No finite test is used to
+each phase separately. The fifth checks the corank-two formula against
+independent counts and tests both threshold transitions. The samples overlap. No finite test is used to
 deduce an unbounded inequality.
 
 ## Build the paper
