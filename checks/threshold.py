@@ -53,6 +53,8 @@ def ray_failure(d, speeds):
 
 
 def check():
+    signs = [evaluate((1+x, 1+20*x, 1+20*x, 100))[1] for x in (1, 5, 50, 400)]
+    assert all(v*s > 0 for v, s in zip(signs, (1, -1, 1, -1)))
     # Regression tests only. The proof of the bounds is in Threshold.lean.
     for d in (1, 2, 3, 4, 5, 10, 25, 100, 1000, 10**12, 10**40):
         k = root_floor(d)

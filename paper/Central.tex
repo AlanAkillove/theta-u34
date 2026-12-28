@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.5 \quad 29 December 2026}
+\date{Research draft 1.6 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,7 +30,8 @@ at index two. The proof uses the fact that the multiplicity in a product
 of three symmetric chains can increase by at most one at each step.
 At corank two we give a quadratic test in the product of the path lengths.
 For $(n,n,n,d)$ the first failure grows as $8.368027966\ldots$ times $d$.
-We determine its step sizes and offset densities and prove a threshold theorem for unequal growth rates.
+We determine its step sizes and offset densities. Along unequal rays
+the failure status changes at most three times, and this bound is sharp.
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
@@ -748,7 +749,7 @@ values are negative. The other coranks follow from Theorem~\ref{main}.
 \end{proof}
 
 The condition includes three distinct speeds such as $(1,2,3)$.
-It is sufficient. We leave open whether it can be removed.
+Section~11 shows why a restriction is needed.
 
 
 \paragraph{Growth along a ray.}
@@ -767,6 +768,72 @@ $+\infty$ to $-\infty$ with derivative at most $-3c^2$. At $\lambda/2$
 and $2\lambda$ the signs thus differ for large $d$. The mean value theorem
 places the real crossing within $O(d^{-1})$ of $\lambda$ in the $r$ coordinate.
 Rescaling and rounding give the claim. Unit speeds recover $\rho$.
+
+\clearpage
+\section{A sharp bound without a speed restriction}
+
+Call a positive integer $x$ a failure if the flat counts are not log-concave
+at the lengths $(1+ix,1+jx,1+kx,d)$. Equality in the central inequality
+counts as success.
+
+\begin{theorem}\label{thm:return}
+For all positive integers $i,j,k,d$, the sequence of successes and failures
+changes state at most three times. If a failure is followed by a success
+and then another failure, every later point is a failure. Three changes
+occur for $(i,j,k,d)=(1,20,20,100)$.
+\end{theorem}
+
+\begin{proof}
+Let $F(x)=144\Delta_2$. In the proof of Theorem~\ref{thm:rays} the sign
+of $\ell$ matters only in degrees six and seven. Hence for arbitrary speeds
+\[
+ F(x)=\sum_{m=0}^5 p_m x^m+v x^6+w x^7+y x^8-z x^9,
+ \qquad p_m\ge0,\quad z=18dc^3>0.
+\]
+In particular every ray eventually fails. For $x>0$, the third derivative
+of $F(x)/x^6$ is strictly negative. The following discrete form of this
+observation handles zeros at the sampled integers and works over integers
+throughout.
+
+Fix $0<A<B<C<D$. For a triple $r<s<t$ put
+$W(r,s,t)=(s-r)(t-r)(t-s)(rst)^6$. Apply the functional
+\[
+ \mathcal L(f)=-W(B,C,D)f(A)+W(A,C,D)f(B)
+              -W(A,B,D)f(C)+W(A,B,C)f(D).
+\]
+Its moments $M_m=\mathcal L(x^m)$ satisfy $M_6=M_7=M_8=0$.
+Indeed, removing the common factor $(ABCD)^6$ leaves the expansion
+along the last column of the determinant with columns
+$1,x,x^2,x^{m-6}$ evaluated at the four points.
+
+To see the signs of the remaining moments, let
+$(S_r M)_m=M_{m+1}-rM_m$, $G=S_A M$ and $H=S_B G$.
+Each shift removes one evaluation point, so
+\[
+ (S_C H)_m=W(A,B,C)(D-A)(D-B)(D-C)D^m>0.
+\]
+Since $H_6=0$, backward substitution gives $H_m\le0$ for $m\le6$.
+Since $G_7=0$, it gives $G_m\ge0$ for $m\le7$, and from $M_8=0$
+we get $M_m\le0$ for $m\le8$. Also $M_9=(S_C H)_6>0$.
+Consequently $\mathcal L(F)<0$. A failure, success, failure, success
+pattern would make the same expression positive. This excludes four
+changes, since any alternating sequence of five states contains that pattern.
+
+For the asserted example direct evaluation at $x=1,5,50,400$ gives
+\[
+ \Delta_2(1)>0,\qquad \Delta_2(5)<0,\qquad
+ \Delta_2(50)>0,\qquad \Delta_2(400)<0.
+\]
+Thus all three changes are necessary.
+\end{proof}
+
+\paragraph{Formal verification.}
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Moments.lean}{\texttt{Moments.lean}}
+and \texttt{Variation.lean} prove the discrete sign argument.
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/AllRays.lean}{\texttt{AllRays.lean}}
+applies it to the graphic gap. \texttt{Return.lean} verifies the four
+strict signs and rules out a single threshold on this ray.
+
 
 \small
 \begin{thebibliography}{9}

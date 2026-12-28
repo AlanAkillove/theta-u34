@@ -1,8 +1,8 @@
 # Four paths and one exceptional index
 
-[Read the twelve-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the thirteen-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.5 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.6 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -66,8 +66,7 @@ $$
 (ij+ik+jk)^2\le 4(i+j+k)ijk.
 $$
 
-This includes $(1,2,3)$. The condition is sufficient. The unrestricted
-case remains open. [RayModel.lean](formalization/RayModel.lean) uses
+This includes $(1,2,3)$. The condition is sufficient. [RayModel.lean](formalization/RayModel.lean) uses
 Newton inequalities to isolate a nonnegative remainder, allowing a signed
 coefficient at degree eight. The paper also derives the limiting slope
 for these rays. That asymptotic calculation is not formalized.
@@ -75,6 +74,20 @@ for these rays. That asymptotic calculation is not formalized.
 ~~~sh
 python checks/threshold.py 100 --ray 1 2 3
 ~~~
+
+### Without a speed restriction
+
+Theorem 8 on page 13 proves a sharp upper bound of **three changes**
+between success and failure along any such ray. Once failure returns
+after a recovery, it persists. The [discrete proof](formalization/Moments.lean)
+annihilates the three coefficients of unknown sign. [AllRays.lean](formalization/AllRays.lean)
+applies the resulting inequality to the graphic gap without a balance hypothesis.
+
+For speeds $(1,20,20)$ and $d=100$, the signs of the gap at
+$x=1,5,50,400$ are $+,-,+,-$, respectively.
+[Return.lean](formalization/Return.lean) verifies this counterexample to a
+universal single threshold. The command above limits bisection to the
+sufficient condition in Theorem 7.
 
 ## Which lengths fail at two?
 
@@ -157,7 +170,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 77 modules and audits 175 dependency reports,
+The checker compiles 81 modules and audits 179 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
