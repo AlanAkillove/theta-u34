@@ -1,6 +1,6 @@
 # Four paths and one exceptional index
 
-[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Layers.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/TwoFaces.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
 **Research draft 1.0 · 25 December 2026 · Partial Lean 4 formalization**
 
@@ -56,13 +56,18 @@ python check.py
 | Interior contribution on each row | [Paired.Band.row_pos](formalization/RowInterior.lean) |
 | Mixed contribution on each row | [Paired.Band.mixed_row](formalization/MixedBound.lean) |
 | First index and upper tail for arbitrary sizes | [Paired.Band.first_gap and tail_gap](formalization/Active.lean) |
-| Conditional assembly for arbitrary sizes | [Paired.Band.off_two_of_boundary](formalization/BoundaryGoal.lean) |
+| Six unordered pairs from the boundary assignments | [expand_dual](formalization/Relabel.lean) |
+| Local recovery for opposite endpoints | [ordinary_refund](formalization/Ordinary.lean) |
+| Local recovery for the same-direction correction | [corner_refund](formalization/Correction.lean) |
+| Conditional assembly for arbitrary sizes | [gap_of_pairs](formalization/TwoFaces.lean) |
 
 **The remaining hypothesis concerns pairs of boundary sets.**
 The labelled counts now determine explicit rows. Lean proves their
-reconstruction and the mixed loss bounds. On rows with at least one
-lower endpoint, the proof still needs the two-boundary loss bound
-in [pairBudget](formalization/BoundaryGoal.lean). The paper gives the
+reconstruction and the mixed loss bounds. A row with fewer than two coordinates
+at their lowest degree has zero boundary contribution. For the other
+rows, Lean identifies an interior contribution for each negative term.
+Summing the losses over the six pairs without spending the same contribution
+twice is the remaining [pairBudget](formalization/BoundaryGoal.lean) step. The paper gives the
 graph interpretation and the exact exceptional value at index two.
 
 The Lean index parameter is one less than the tested index $j$.

@@ -17,7 +17,8 @@ with TemporaryDirectory() as build:
                "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Bands",
                "Empty", "Inside", "Singleton", "Oriented", "MixedOne", "Layers",
                "Shell", "Packets", "Route", "RowGrid", "RowInterior", "RowSupport", "Range", "Active",
-               "CentreTest", "Orbits", "Pointed", "Passive", "Donor", "MixedBound", "BoundaryGoal")
+               "CentreTest", "Orbits", "Pointed", "Passive", "Donor", "MixedBound", "BoundaryGoal",
+               "TwoFaces", "Double", "Relabel", "PassivePair", "Correction", "Factor", "Ordinary")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:
