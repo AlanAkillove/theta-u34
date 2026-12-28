@@ -2,12 +2,16 @@
 
 [Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.1 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.2 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
 gives a proof of $h_k^2 \ge h_{k-1}h_{k+1}$ for every positive $k$ except
 possibly two. The sign at two depends on the path lengths.
+
+**Jianqiu Zheng**
+
+School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China
 
 ## The paired model
 
@@ -137,5 +141,6 @@ pdflatex -no-shell-escape -halt-on-error Central.tex
 pdflatex -no-shell-escape -halt-on-error Central.tex
 ~~~
 
-The draft has not been peer reviewed. AI tools assisted with the proof,
-writing, formalization and checks.
+The draft has not been peer reviewed. OpenAI's GPT series of models
+assisted with proof exploration, mathematical arguments, Lean formalization,
+verification and manuscript preparation.

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=26mm]{geometry}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,13 @@
 \newcommand{\BB}{\mathcal B}
 \newcommand{\MX}{\mathcal M}
 \newcommand{\HH}{\mathcal H}
-\hypersetup{pdftitle={Four paths and one exceptional index},pdfauthor={Theta matroids project}}
+\hypersetup{pdftitle={Four paths and one exceptional index},pdfauthor={Jianqiu Zheng}}
 \title{Four paths and one exceptional index\\[3pt]
 \large Central coefficients of four-class union blocks}
-\author{Theta matroids project}
-\date{Research draft 1.1 \quad 29 December 2026}
+\author{Jianqiu Zheng\\[3pt]
+\small School of Mathematics and Big Data,\\
+\small Chongqing University of Education, Chongqing, China}
+\date{Research draft 1.2 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -396,13 +398,19 @@ costs at most $4+2=6$ units. Thus even this pair uses at most a sixth,
 and three such pairs fit in half the row.
 
 \paragraph{Verification status.}
-Lean 4.31.0 verifies both conclusions of Theorem~\ref{main} in the
-four-class model, including the local difference $-27$. The proof is
-\href{https://github.com/AlanAkillove/theta-u34/blob/e2381e4e91e90c07bd5e3a29ddd3e843ece4ca4b/formalization/Theorem.lean}{\texttt{Paired.Band.four\_paths}}.
-It groups the size-four chains before summing the charges. The passage
-from graphic flats to the four-class model remains a paper argument.
-This draft has not been peer reviewed. AI tools assisted with proof
-development, drafting and verification.
+Lean 4.31.0 verifies Theorem~\ref{main} and its graphic interpretation.
+The proof of \href{https://github.com/AlanAkillove/theta-u34/blob/51425af2aac3805279d39e3c063f6f29f4847b19/formalization/Graphic.lean}{\texttt{graphic\_identity}}
+starts with the binary incidence matrix. Even degree at internal vertices
+forces an even subgraph to use whole paths, and the terminal equations
+require an even number of them. A forest therefore contains at most one
+complete path. Deleting one edge from each additional complete path
+gives the rank formula used to identify flats with cyclic complements.
+
+\paragraph{Use of AI.}
+OpenAI's GPT series of models assisted with the mathematical research,
+including exploring proof strategies, developing and checking arguments,
+formalizing proofs in Lean, and drafting and revising the manuscript.
+This research draft has not been peer reviewed.
 
 \begin{thebibliography}{9}
 \bibitem{L} Matt Larson.
