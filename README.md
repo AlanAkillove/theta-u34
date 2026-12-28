@@ -1,8 +1,8 @@
 # Four paths and one exceptional index
 
-[Read the ten-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the twelve-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.4 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.5 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -21,15 +21,22 @@ for which the flat counts of $\Theta(n,n,n,d)$ fail log-concavity.
 failure is at corank two and occurs precisely when $n\ge T(d)$.
 
 Let $\rho=8.36802796608022\ldots$ be the positive root of
-$3r^3-24r^2-9r-2=0$. Then
+$3r^3-24r^2-9r-2=0$. For $d\ge 2$, Theorem 6 on page 11 gives
 
 $$
-\lfloor\rho d\rfloor+16\le T(d)\le\lfloor\rho d\rfloor+18,
-\qquad 6\le T(d+1)-T(d)\le11.
+T(d)-\lfloor\rho d\rfloor\in\{16,17\},
+\qquad T(d+1)-T(d)\in\{8,9\}.
 $$
 
-All three offsets occur. The first thresholds are $T(1)=26$,
-$T(2)=33$ and $T(3)=41$. At $d=100$ the first failure is $n=853$.
+The first three thresholds are 26, 33 and 41. Only $d=1$ has offset 18
+and increment 7. Starting at any $d\ge2$, the number of nines in $m$
+steps differs from $(\rho-8)m$ by less than two.
+[Sharp.lean](formalization/Sharp.lean) and
+[Frequencies.lean](formalization/Frequencies.lean) prove the integer bounds,
+the phase test and the count estimate. The paper proves the limiting
+frequencies of offsets 16 and 17, about 53.7825% and 46.2175%, respectively.
+The latter density argument uses irrational rotation and the real crossing
+expansion. These two analytic steps have not been formalized.
 
 The proof writes $x=n-1$ and divides the gap by $x^8$ for $x>0$.
 [The remainder](formalization/Scaled.lean) divided by $x^8$ decreases
@@ -47,6 +54,26 @@ The Python script below uses the same integer bisection and at most two gap test
 
 ~~~sh
 python checks/threshold.py 100
+~~~
+
+## Unequal growth rates
+
+Theorem 7 on page 12 and [graphic_ray](formalization/Rays.lean) give
+a unique first failing positive integer $x$ for the family
+$\Theta(1+ix,1+jx,1+kx,d)$ whenever the positive integer speeds satisfy
+
+$$
+(ij+ik+jk)^2\le 4(i+j+k)ijk.
+$$
+
+This includes $(1,2,3)$. The condition is sufficient. The unrestricted
+case remains open. [RayModel.lean](formalization/RayModel.lean) uses
+Newton inequalities to isolate a nonnegative remainder, allowing a signed
+coefficient at degree eight. The paper also derives the limiting slope
+for these rays. That asymptotic calculation is not formalized.
+
+~~~sh
+python checks/threshold.py 100 --ray 1 2 3
 ~~~
 
 ## Which lengths fail at two?
@@ -130,7 +157,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 72 modules and audits 161 dependency reports,
+The checker compiles 77 modules and audits 175 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 

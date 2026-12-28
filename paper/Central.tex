@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.4 \quad 29 December 2026}
+\date{Research draft 1.5 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -29,8 +29,8 @@ a negative central difference, and their contribution is exactly $-27$
 at index two. The proof uses the fact that the multiplicity in a product
 of three symmetric chains can increase by at most one at each step.
 At corank two we give a quadratic test in the product of the path lengths.
-For $(n,n,n,d)$ we locate the first failure within three consecutive
-integers and prove that its position grows as $8.368027966\ldots$ times $d$.
+For $(n,n,n,d)$ the first failure grows as $8.368027966\ldots$ times $d$.
+We determine its step sizes and offset densities and prove a threshold theorem for unequal growth rates.
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
@@ -621,7 +621,10 @@ proves the integer bounds, uniqueness, the two-test rule and a quantitative
 slope estimate by cross multiplication. Lean uses a polynomial identity at
 $V$ for the upper comparison. The executable
 \href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Bisection.lean}{\texttt{computeThreshold}}
-is proved correct for all $d\ge1$. The real crossing expansion is a paper argument.
+is proved correct for all $d\ge1$. For Theorem~\ref{thm:steps},
+\texttt{Sharp.lean} and \texttt{Frequencies.lean} prove the integer bounds,
+phase test and count discrepancy. The real expansion and density argument
+are on paper. \texttt{Rays.lean} proves Theorem~\ref{thm:rays}. The ray slope is derived on paper.
 
 \paragraph{Use of AI.}
 OpenAI's GPT series of models assisted with the mathematical research,
@@ -629,6 +632,143 @@ including exploring proof strategies, developing and checking arguments,
 formalizing proofs in Lean, and drafting and revising the manuscript.
 This research draft has not been peer reviewed.
 
+\clearpage
+\section{Increments and the distribution of offsets}
+
+Write $k_d=\lfloor\rho d\rfloor$ and $e_d=T(d)-k_d$.
+
+\begin{theorem}\label{thm:steps}
+The first increment is seven. For every $d\ge2$,
+\[
+ T(d+1)-T(d)\in\{8,9\},\qquad e_d\in\{16,17\}.
+\]
+In any $m$ consecutive steps starting at $d\ge2$, the number $N$ of nines
+satisfies $N=T(d+m)-T(d)-8m$ and $|N-(\rho-8)m|<2$.
+The natural densities of offsets $16$ and $17$ are $16-\beta$ and
+$\beta-15$, respectively. Offset $18$ occurs only at $d=1$.
+\end{theorem}
+
+\begin{proof}
+The key is to narrow the interval for the real crossing to a third of a unit.
+For $d\ge3$ we claim
+\[
+ \rho d+43/3<x_d<\rho d+44/3 .
+\]
+Here is a polynomial division proof. Put $F=144\Delta_2$ as in~\eqref{eq:turn},
+$P(X,D)=3X^3-24DX^2-9D^2X-2D^3$ and $P_s=P(3x-s,3d)$.
+Divide $6561F$ by $P_s$ in $x$, writing
+\[
+ 6561F=-Q_s P_s+R_s,\qquad \deg_x R_s<3 .
+\]
+In the coordinates $z=x-8d-15$, $h=d-3$, the polynomials
+$Q_{43}, Q_{44}, R_{43},-R_{44}$ have positive constant terms and
+nonnegative coefficients. To reproduce the sign check directly from
+Section~8, start with $H=6561F$ and $Q=0$. For $j=9,8,\ldots,3$, set
+$L=x^{j-3}[x^j]H/81$, replace $H$ by $H-LP_s$ and subtract $L$ from $Q$.
+After the substitution $d=h+3$, $x=z+8d+15$, the two weights have
+35 positive terms each and the two signed remainders have 27 each.
+The full identities are checked in
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Barriers.lean}{\texttt{Barriers.lean}}.
+Since $\rho>25/3$ by substitution, both comparison points have $z>0$.
+At each point $P_s=0$, so the two signs give the claim.
+
+Put $K_d=\lfloor3\rho d\rfloor$. Rounding now gives
+\[
+ K_d+47\le3T(d)\le K_d+50.
+\]
+Since $K_{d+1}-K_d$ is 25 or 26, subtraction and divisibility by three
+give the two increments. Also $K_d-3k_d$ is 0, 1 or 2. The first case
+forces $e_d=16$, the last forces $e_d=17$, and in the middle case
+$e_d=16$ exactly when the gap at $n=k_d+16$ is negative.
+The initial values in Theorem~\ref{thm:growth} handle $d=1,2$.
+Summing the steps gives the formula for $N$. The difference of the two
+floors differs from $\rho m$ by less than one, and the two offsets differ
+by at most one.
+
+Finally $\rho$ is irrational by the rational root test. The fractional
+parts $\{\rho d\}$ are uniformly distributed. Indeed, pigeonholing
+$0,\{\rho\},\ldots,\{M\rho\}$ in $M$ equal intervals gives a reduced
+$p/q$ with $|\rho-p/q|\le 1/q^2$ and unbounded denominators as $M$ grows.
+Every block of $q$ rotations is within $1/q$ pointwise on the circle of
+a translated regular $q$-grid. Its count in any interval differs from
+$q$ times the length by a bounded constant. First let the number of
+blocks grow and then let $q$ grow.
+Now $e_d=1+\lfloor\{\rho d\}+\beta+O(d^{-1})\rfloor$.
+Outside any fixed neighborhood of $16-\beta$, the rounding agrees
+eventually with the unperturbed rule. Shrinking the neighborhood
+proves the two densities.
+\end{proof}
+
+\clearpage
+\section{Unequal growth rates}
+
+Let $i,j,k$ be positive integer speeds and write
+$a=i+j+k$, $b=ij+ik+jk$, $c=ijk$.
+
+\begin{theorem}\label{thm:rays}
+Suppose $b^2\le4ac$. For every fixed positive integer $d$ there is a
+unique positive integer $t$ such that the flat counts of
+\[
+ \Theta(1+ix,1+jx,1+kx,d),\qquad x=1,2,\ldots,
+\]
+fail log-concavity exactly for $x\ge t$, and then only at corank two.
+\end{theorem}
+
+\begin{proof}
+The symmetric criterion of Theorem~\ref{thm:window} gives
+\[
+ 144\Delta_2=L(x)+B x^8-18dc^3 x^9,\qquad \deg L\le7.
+\]
+The sign of $B$ is immaterial. We show that $L$ has nonnegative
+coefficients. Use the four nonnegative differences
+\[
+ u=a^2-3b,\quad v=ab-9c,\quad w=b^2-3ac,\quad \ell=4ac-b^2.
+\]
+The first and third follow by summing squared differences for the triples
+$(i,j,k)$ and $(ij,ik,jk)$, respectively. The second equals
+$i(j-k)^2+j(i-k)^2+k(i-j)^2$. The fourth is the hypothesis.
+
+For clarity, the expansion can be reproduced by the following reduction.
+Use $y=d-1$ and substitute the elementary functions of the three growing
+lengths, namely $3+ax$, $3+2ax+bx^2$, $1+ax+bx^2+cx^3$.
+In degrees six and seven set aside, respectively,
+\[
+ 18by^3\ell,\qquad 18cy^3\ell+6a^3w .
+\]
+In the remaining coefficients replace factors $a^2,ab,b^2$ in that order
+of priority by $3b+u,9c+v,3ac+w$, treating the differences as independent
+symbols. Each replacement reduces the total degree in $a,b$. Collecting
+terms leaves only nonnegative coefficients. The explicit Horner form and
+the identity with the symmetric criterion are in
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/RayModel.lean}{\texttt{RayModel.lean}}.
+
+Thus $144\Delta_2/x^8=L(x)/x^8+B-18dc^3x$ strictly decreases to
+$-\infty$. The first negative integer value exists and all subsequent
+values are negative. The other coranks follow from Theorem~\ref{main}.
+\end{proof}
+
+The condition includes three distinct speeds such as $(1,2,3)$.
+It is sufficient. We leave open whether it can be removed.
+
+
+\paragraph{Growth along a ray.}
+For fixed speeds satisfying the theorem, the threshold is
+$t(d)=\lambda d+O(1)$, where $\lambda$ is the unique positive root of
+\[
+ 3c^2 r^3-2c(a^2+b)r^2-3(4ac-b^2)r-2c=0 .
+\]
+Indeed, set $x=rd$. The terms of total degree ten in the expansion above give
+\[
+ \frac{144\Delta_2}{6c\,d^{10}r^8}
+ =-3c^2r+2c(a^2+b)+\frac{3(4ac-b^2)}r+\frac{2c}{r^2}+O(d^{-1})
+\]
+uniformly on compact subintervals of $r>0$. The main term runs from
+$+\infty$ to $-\infty$ with derivative at most $-3c^2$. At $\lambda/2$
+and $2\lambda$ the signs thus differ for large $d$. The mean value theorem
+places the real crossing within $O(d^{-1})$ of $\lambda$ in the $r$ coordinate.
+Rescaling and rounding give the claim. Unit speeds recover $\rho$.
+
+\small
 \begin{thebibliography}{9}
 \bibitem{L} Matt Larson.
 \emph{Counterexamples to two conjectures about matroids}.
