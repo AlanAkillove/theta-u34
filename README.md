@@ -1,8 +1,8 @@
 # Four paths and one exceptional index
 
-[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/TwoFaces.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Theorem.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.0 · 25 December 2026 · Partial Lean 4 formalization**
+**Research draft · Theorem 1 proved in Lean 4 for the four-class model**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -27,13 +27,21 @@ still contribute to the global difference.
 
 ## What Lean checks
 
-**Proved for three arbitrary paths and one path of length one.**
-In the coefficient model, [Paired.short_class_gap](formalization/Layers.lean)
-proves the inequality at every positive index other than two whenever
-at least one class has size at most one. The other sizes are unbounded.
-For an empty class [Paired.empty_gap](formalization/Layers.lean) also
-covers index two. The [chain argument](formalization/CHAINS.md) explains
-why a singleton needs a separate proof.
+[Paired.Band.four_paths](formalization/Theorem.lean) proves both conclusions
+of Theorem 1 for every quadruple of natural numbers and every positive
+index $j$. The local difference is $-27$ precisely in the exceptional
+case above and is otherwise nonnegative. For the full sequence it gives
+
+$$
+h_{j-1}h_{j+1} \le h_j^2 \qquad (j\ne 2).
+$$
+
+The definition of [hNat](formalization/Product.lean) counts occupancies
+with binomial weights. [Cyclicity](formalization/Cyclic.lean) means that
+deleting one label preserves the rank, the minimum of three and the
+number of occupied classes. The proof also covers empty classes.
+The passage from graph flats to this rank model is a paper argument.
+The global sign at two can vary with the lengths.
 
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
@@ -59,21 +67,22 @@ python check.py
 | Six unordered pairs from the boundary assignments | [expand_dual](formalization/Relabel.lean) |
 | Local recovery for opposite endpoints | [ordinary_refund](formalization/Ordinary.lean) |
 | Local recovery for the same-direction correction | [corner_refund](formalization/Correction.lean) |
-| Conditional assembly for arbitrary sizes | [gap_of_pairs](formalization/TwoFaces.lean) |
+| Repeated inner chains and the size-four case | [purse_bound](formalization/Reserve.lean), [special_share](formalization/Share.lean) |
+| Six pairs in arbitrary order | [all_ledger](formalization/Permutation.lean) |
+| Boundary bound and global inequality | [boundary_paid and log_concave](formalization/Closure.lean) |
+| Local exception and combined theorem | [four_paths](formalization/Theorem.lean) |
 
-**The remaining hypothesis concerns pairs of boundary sets.**
-The labelled counts now determine explicit rows. Lean proves their
-reconstruction and the mixed loss bounds. A row with fewer than two coordinates
-at their lowest degree has zero boundary contribution. For the other
-rows, Lean identifies an interior contribution for each negative term.
-Summing the losses over the six pairs without spending the same contribution
-twice is the remaining [pairBudget](formalization/BoundaryGoal.lean) step. The paper gives the
-graph interpretation and the exact exceptional value at index two.
+**How the six pairs fit.** A low endpoint contributes only on the
+lowest degree of its class. If a class has size two, at most three
+ordinary pairs can lose. When several size-four partners compete,
+[special_share](formalization/Share.lean) sums the two inner copies and
+the outer chain together, giving a one-sixth bound for each competing
+pair. This is an alternative to the transfer in the paper. For the
+same-direction correction a single copy of the second inner chain
+suffices for the weaker one-forty-eighth bound used in Lean.
+The [chain note](formalization/CHAINS.md) explains the singleton case.
 
-The Lean index parameter is one less than the tested index $j$.
-For arbitrary positive sizes the proof covers $j=1$ and
-$j>1+\sum_i(m_i-1)-\min_i(m_i-1)$. A boundary cyclic set cannot have
-nullity above the sum of the three largest local excesses.
+The entry point uses $j$ directly. Intermediate lemmas often use $k=j-1$.
 
 ## Independent finite checks
 

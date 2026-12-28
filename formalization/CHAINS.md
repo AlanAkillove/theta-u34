@@ -1,6 +1,6 @@
 # Why one short class suffices
 
-The main entry point is [Paired.short_class_gap](Layers.lean).
+The short-class case is proved in [Paired.short_class_gap](Layers.lean).
 For the coefficient sequence defined in [Generating.lean](Generating.lean),
 put $j=k+1$. If one class has at most one label, the theorem proves
 
@@ -75,4 +75,9 @@ any chain is applied. At the origin this contributes negatively only
 for $j=2$. Any positive-length chain absorbs the defect, as proved by
 `safe_of_pair` and `three_safe` in [Oriented.lean](Oriented.lean).
 This explains precisely where the exclusion of index two enters this
-argument. Determining the sign there requires additional information.
+argument. At index two, [twice_clean](AtTwo.lean) shows that any remaining
+class of size other than three absorbs the defect. For three classes of
+size three, [cut_three](AtTwo.lean) restricts each factor to its lowest
+degree. Each contributes a multiplier of three and the residual test is
+$-1$. [exceptional_value](Theorem.lean) also proves that the other two
+phases vanish, giving the exact local difference $-27$.
