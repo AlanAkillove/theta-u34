@@ -20,7 +20,8 @@ with TemporaryDirectory() as build:
                "CentreTest", "Orbits", "Pointed", "Passive", "Donor", "MixedBound", "BoundaryGoal",
                "TwoFaces", "Double", "Relabel", "PassivePair", "Correction", "Factor", "Ordinary",
                "Reserve", "Slices", "Share", "Rates", "Six", "Permutation", "Closure",
-               "AtTwo", "Theorem")
+               "AtTwo", "Theorem",
+               "Incidence", "GraphicRank", "BinaryCycle", "Duality", "EdgeSets", "Graphic")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:

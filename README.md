@@ -1,8 +1,8 @@
 # Four paths and one exceptional index
 
-[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Theorem.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.1 · 29 December 2026 · Theorem 1 proved in Lean 4 for the four-class model**
+**Research draft 1.1 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -40,13 +40,32 @@ The definition of [hNat](formalization/Product.lean) counts occupancies
 with binomial weights. [Cyclicity](formalization/Cyclic.lean) means that
 deleting one label preserves the rank, the minimum of three and the
 number of occupied classes. The proof also covers empty classes.
-The passage from graph flats to this rank model is a paper argument.
+[Theta.graphic_log_concave](formalization/Graphic.lean) proves the same
+inequality for the actual numbers of flats of corank $j$ in the graphic
+matroid, for all four positive path lengths. The formalization uses a
+direct encoding of the binary incidence matrix for this graph family.
+It includes parallel edges when several paths have length one.
+
+Each bit is a labelled edge. An even subgraph uses either all or none
+of a path, since the bits at each internal vertex must agree. At the two
+terminals the parity conditions coincide. A forest therefore contains at
+most one complete path. Breaking each additional complete path costs
+exactly one edge. This gives the maximum forest size and hence graphic
+rank. In the complement, a path with at least one missing edge contributes
+one occupied class. The dual rank is the number of occupied classes
+capped at three.
+
+Adding a missing edge raises graphic rank precisely when deleting it
+from the complement preserves dual rank. Thus a flat corresponds to a
+cyclic complement, and corank equals nullity. The formal count uses
+distinct labelled masks and proves their binomial multiplicities by
+induction on path length.
 The global sign at two can vary with the lengths.
 
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 55 modules and audits 123 dependency reports,
+The checker compiles 61 modules and audits 132 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -57,6 +76,11 @@ python check.py
 
 | Result | Entry point |
 |---|---|
+| Even subgraphs and complete paths | [forest_iff](formalization/Incidence.lean) |
+| Maximum independent column count | [incidence_rank](formalization/BinaryCycle.lean) |
+| Complement rank and flat criterion | [dual_formula and flat_corank](formalization/Duality.lean) |
+| All labelled edge sets without repetitions | [mem_masks and masks_nd](formalization/EdgeSets.lean) |
+| Graphic flat counts and log-concavity | [graphic_identity and graphic_log_concave](formalization/Graphic.lean) |
 | Cyclicity and labelled ordered pairs | [BlockSum.lean](formalization/BlockSum.lean) |
 | Unconditional weighted gap identity | [Paired.convolution_gap](formalization/Generating.lean) |
 | Split by the number of boundary sets | [Paired.split_local](formalization/Phases.lean) |
