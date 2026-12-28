@@ -2,7 +2,7 @@
 
 [Read the six-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Theorem.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft · Theorem 1 proved in Lean 4 for the four-class model**
+**Research draft 1.1 · 29 December 2026 · Theorem 1 proved in Lean 4 for the four-class model**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -46,6 +46,9 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
+The checker compiles 55 modules and audits 123 dependency reports,
+including the final theorem. It accepts only `propext`, `Classical.choice`
+and `Quot.sound` in those reports.
 
 ~~~sh
 cd formalization

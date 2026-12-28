@@ -15,7 +15,7 @@
 \title{Four paths and one exceptional index\\[3pt]
 \large Central coefficients of four-class union blocks}
 \author{Theta matroids project}
-\date{Research draft 1.0 \quad 25 December 2026}
+\date{Research draft 1.1 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -384,13 +384,25 @@ Thus the off-centre count is 27 while the central count vanishes.
 It does not require positivity of every Schur coefficient of each
 intermediate kernel, and it does not classify the global sign at defect two.
 
+\paragraph{An alternative to the transfer.}
+For a pair of sizes $2,4$ with another size-four class in row zero,
+group the latter's $4C_2+2p$ before bounding the loss. Fix the fourth
+chain and divide out its weight. Only a zero-length fourth chain can
+require more than an eighth. If an inner copy loses, both size-four
+classes in row zero supply at least
+$2(4^2+2^2)=40$ interior units at that degree, from the two outer
+chains together and the two inner chains together. The passive class
+costs at most $4+2=6$ units. Thus even this pair uses at most a sixth,
+and three such pairs fit in half the row.
+
 \paragraph{Verification status.}
-This research draft has not been peer reviewed. A separate Lean 4
-development checks the union identity, the three-chain recovery
-argument and several allocation bounds under explicit hypotheses.
-The derivation of all these hypotheses from the labelled union model
-and the full theorem remain open in Lean. AI tools assisted with
-proof development, drafting and verification.
+Lean 4.31.0 verifies both conclusions of Theorem~\ref{main} in the
+four-class model, including the local difference $-27$. The proof is
+\href{https://github.com/AlanAkillove/theta-u34/blob/e2381e4e91e90c07bd5e3a29ddd3e843ece4ca4b/formalization/Theorem.lean}{\texttt{Paired.Band.four\_paths}}.
+It groups the size-four chains before summing the charges. The passage
+from graphic flats to the four-class model remains a paper argument.
+This draft has not been peer reviewed. AI tools assisted with proof
+development, drafting and verification.
 
 \begin{thebibliography}{9}
 \bibitem{L} Matt Larson.
