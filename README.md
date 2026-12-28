@@ -1,13 +1,13 @@
 # Four paths and one exceptional index
 
-[Read the eight-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the ten-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.3 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.4 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
 gives a proof of $h_k^2 \ge h_{k-1}h_{k+1}$ for every positive $k$ except
-possibly two. Theorems 3 and 4 on pages 7–8 decide the sign at two and give the threshold for a path of length two.
+possibly two. Theorems 3 and 4 on pages 7–8 decide the sign at two and give the threshold for a path of length two. Theorem 5 on pages 8–10 treats every positive fourth length in the family $(n,n,n,d)$.
 
 **Jianqiu Zheng**
 
@@ -39,7 +39,11 @@ comparisons locate the crossing. Lean uses an [integer bracket](formalization/Cu
 for the algebraic slope. The estimate `slope_limit` quantifies convergence
 without floating-point arithmetic.
 
-The script bisects the cubic using integers, then tests at most two gaps.
+[Bisection.lean](formalization/Bisection.lean) implements
+`Paired.Band.Critical.computeThreshold`. The theorem `compute_correct` proves
+that the algorithm returns $T(d)$ for every positive $d$, and
+`executable_failure` connects its output directly to the graphic flat counts.
+The Python script below uses the same integer bisection and at most two gap tests.
 
 ~~~sh
 python checks/threshold.py 100
@@ -126,7 +130,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 71 modules and audits 159 dependency reports,
+The checker compiles 72 modules and audits 161 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 

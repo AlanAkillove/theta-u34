@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.3 \quad 29 December 2026}
+\date{Research draft 1.4 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -29,7 +29,8 @@ a negative central difference, and their contribution is exactly $-27$
 at index two. The proof uses the fact that the multiplicity in a product
 of three symmetric chains can increase by at most one at each step.
 At corank two we give a quadratic test in the product of the path lengths.
-For $(n,n,n,2)$ failure starts at $n=33$.
+For $(n,n,n,d)$ we locate the first failure within three consecutive
+integers and prove that its position grows as $8.368027966\ldots$ times $d$.
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
@@ -488,12 +489,120 @@ For $n\ge33$ the second expression gives $Q(n)\le-54$. Regroup as
 Every summand is negative. Apply Theorem~\ref{main}.
 \end{proof}
 
-\paragraph{Any fixed fourth length.}
-For $(n,n,n,d)$ with fixed positive $d$, the counting formulas give
-$h_1=dn^3+O_d(n^2)$ and $h_2=O_d(n^4)$. In $h_3$ the only term of
-degree six in $n$ is $\binom n2^3$. Thus
-$\Delta_2=-dn^9/8+O_d(n^8)$, so failure eventually occurs for every
-fixed $d$. This argument does not locate the first failure for arbitrary $d$.
+\section{A unique threshold for every fourth length}
+Fix a positive integer $d$ and vary the common length $n$ in $(n,n,n,d)$.
+Let $\rho=8.36802796608\ldots$ be the unique positive root of
+\[
+ 3r^3-24r^2-9r-2=0 .
+\]
+
+\begin{theorem}\label{thm:growth}
+There is a unique first failure $T(d)$. The flat counts fail log-concavity
+exactly when $n\ge T(d)$, and then only at corank two. Moreover,
+\[
+ \boxed{\lfloor\rho d\rfloor+16\le T(d)\le\lfloor\rho d\rfloor+18,}
+ \qquad 6\le T(d+1)-T(d)\le11.
+\]
+In particular $T(d)/d\to\rho$. All three integer offsets occur.
+\end{theorem}
+
+\begin{proof}
+Write $x=n-1$ and $y=d-1$. Separate the homogeneous part of degree ten
+in $x,d$ from the formula in Theorem~\ref{thm:window}. For $x>0$ this gives
+\begin{equation}\label{eq:turn}
+ \frac{144\Delta_2}{x^8}
+ =\frac{E(x,d)}{x^8}-6d\,G_d(x),\qquad
+ G_d(x)=3x-24d-\frac{9d^2}{x}-\frac{2d^3}{x^2}.
+\end{equation}
+Here $E(x,d)=\sum_{i=0}^8 c_i(d)x^i$ has nonnegative coefficients for
+$d\ge1$, as shown below. The first term on the right decreases weakly,
+while $G_d$ increases from $-\infty$ to $+\infty$ and vanishes at
+$\rho d$. Thus the right side has a unique positive zero $x_d$ and
+changes sign from positive to negative there. At $n=1$ the gap is
+$c_0(d)/144\ge0$. Hence $T(d)=\lfloor x_d\rfloor+2$, including the
+case of an integral zero.
+
+\clearpage
+\paragraph{The remainder.}
+For reproducibility, the coefficients obtained from the three counts in
+Theorem~\ref{thm:window} are listed below. The shift $y=d-1$ makes
+positivity immediate in the four lowest powers of $x$.
+\begin{align*}
+ c_8&=144d+54,\\
+ c_7&=990d^2+882d+216,\\
+ c_6&=666d^3+2436d^2+1656d+333,\\
+ c_5&=144d^4+2034d^3+2736d^2+1332d+243,\\
+ c_4&=540d^4+2448d^3+1413d^2+315d+63,\\
+ c_3&=6y^5+834y^4+4446y^3+8634y^2+7050y+2007,\\
+ c_2&=36y^5+639y^4+2340y^3+3474y^2+2187y+432,\\
+ c_1&=36y^5+243y^4+606y^3+675y^2+312y+36,\\
+ c_0&=d^2(d-1)(d+1)^2(d+2).
+\end{align*}
+We bound the two sides of~\eqref{eq:turn} by comparison at two points.
+Put $k=\lfloor\rho d\rfloor$. Since $8<\rho<42/5$, we have
+$8d\le k<42d/5$. For $x\ge8d$,
+\[
+ 3<G'_d(x)=3+9(d/x)^2+4(d/x)^3\le403/128.
+\]
+\paragraph{Lower comparison.}
+At $z=k+14$, $G_d(z)\le14\cdot403/128$. For $U=42d+70$,
+$5z\le U$. Keeping only the highest three powers in $E$ gives
+\[
+ \frac{E(z,d)}{z^8}\ge c_8+\frac{5c_7}U+\frac{25c_6}{U^2}\ge265d.
+\]
+Indeed, after multiplication by $U^2$ the last difference is
+$11106y^3+9714y^2+106190y+456107$.
+Since $265>6\cdot14\cdot403/128$, the gap is positive at $z$.
+
+\paragraph{Upper comparison.}
+For $d\ge2$ let $z=k+17$ and $V=8d+17$. Then $z\ge V$ and
+$G_d(z)>48$ since $k+1>\rho d$. We claim $E(z,d)/z^8\le288d$.
+First $c_8+c_7/V\le268d$ and $c_6/V^2\le11d$. Clearing denominators
+gives $2d^2+794d-1134$ and
+$38d^3+556d^2+1523d-333$, respectively, both positive.
+For $0\le i\le5$ we have $c_i\le3500d^{9-i}$.
+For $i=4,5$ bound the terms below degree four by the sum of their
+coefficients times $d^3$. For $i=1,2,3$ use $y^j\le d^5/2^{5-j}$ for $0\le j\le5$,
+giving $c_i<3200d^5$. Also $c_0\le 8d^6$.
+Hence the remaining terms contribute at most
+$3500d\sum_{j\ge3}8^{-j}=3500d/448<9d$.
+This proves the claim and the gap is negative at $z$.
+For $d=1$, $k=8$ and direct substitution at $n=26$ gives
+$\Delta_2=-14546142650$.
+
+\clearpage
+Thus $k+14<x_d<k+17$ and the asserted bounds on $T(d)$ follow.
+The floors of $\rho(d+1)$ and $\rho d$ differ by eight or nine, so
+the corresponding thresholds differ by at least six and at most eleven.
+The pairs $(d,T(d))=(1,26),(2,33),(3,41)$ realize offsets $18,17,16$,
+respectively. They follow by substitution at the two adjacent integers.
+\end{proof}
+
+\paragraph{Computing the threshold.}
+Bisect $[8d,9d]$ using the sign of
+$3k^3-24dk^2-9d^2k-2d^3$ to find $k=\lfloor\rho d\rfloor$.
+Test the gap at $n=k+16$ and, if necessary, $k+17$.
+If neither is negative the answer is $k+18$.
+All operations are integral, even for lengths beyond machine precision.
+
+\paragraph{A more precise real crossing.}
+The discrete threshold includes a rounding effect. Before rounding,
+write $x_d=\rho d+\eta_d$. The bounds just proved give $\eta_d=O(1)$.
+The four terms of total degree nine in $E$ yield
+\[
+ \frac{E(x_d,d)}{d x_d^8}
+ =144+\frac{990}{\rho}+\frac{666}{\rho^2}+\frac{144}{\rho^3}
+ +O(d^{-1}).
+\]
+Taylor expansion of $G_d$ at $\rho d$ gives
+$G_d(x_d)=(3+9/\rho^2+4/\rho^3)\eta_d+O(d^{-1})$,
+since $G_d''(x)=O(d^{-1})$ in this interval. Applying~\eqref{eq:turn},
+\[
+ x_d+1=\rho d+\beta+O(d^{-1}),\qquad
+ \beta=1+\frac{144+990/\rho+666/\rho^2+144/\rho^3}
+ {6(3+9/\rho^2+4/\rho^3)}=15.462175467\ldots .
+\]
+This estimate does not justify dropping the error term before rounding.
 
 \paragraph{Verification status.}
 Lean 4.31.0 verifies Theorem~\ref{main} and its graphic interpretation.
@@ -506,7 +615,13 @@ gives the rank formula used to identify flats with cyclic complements.
 Theorems~\ref{thm:window} and~\ref{thm:two} are formalized in
 \href{https://github.com/AlanAkillove/theta-u34/blob/6e8ee02/formalization/SymmetricGap.lean}{\texttt{SymmetricGap.lean}}
 and \href{https://github.com/AlanAkillove/theta-u34/blob/6e8ee02/formalization/TwoEdge.lean}{\texttt{TwoEdge.lean}}.
-The fixed-$d$ asymptotic observation is a paper argument.
+For Theorem~\ref{thm:growth},
+\href{https://github.com/AlanAkillove/theta-u34/blob/423bbe2/formalization/Threshold.lean}{\texttt{Threshold.lean}}
+proves the integer bounds, uniqueness, the two-test rule and a quantitative
+slope estimate by cross multiplication. Lean uses a polynomial identity at
+$V$ for the upper comparison. The executable
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Bisection.lean}{\texttt{computeThreshold}}
+is proved correct for all $d\ge1$. The real crossing expansion is a paper argument.
 
 \paragraph{Use of AI.}
 OpenAI's GPT series of models assisted with the mathematical research,
