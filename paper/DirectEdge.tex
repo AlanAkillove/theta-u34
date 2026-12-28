@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One direct edge and the threshold 25},pdfauthor={Jianqiu Zheng}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\gap}{\Delta}
+\begin{document}
+\begin{center}
+{\Large One direct edge and the threshold 25}\\[5pt]
+Jianqiu Zheng\\
+{\small School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China}\\[3pt]
+{\small Research note 1.0 \quad 29 December 2026}
+\end{center}
+
+\noindent
+Let $h_j$ count flats of corank $j$ in the graphic matroid of $\Theta(a,b,c,1)$, with
+$a,b,c\ge1$. Put $\gap_j=h_j^2-h_{j-1}h_{j+1}$ for $j\ge1$.
+We prove $\gap_j\ge0$ for $j\ne2$ and isolate the only possible negative contribution at two.
+When $a=b=c=n$, the unique failure occurs at two for $n\ge26$.
+The direct edge lets us avoid the general four-path allocation argument.
+
+\paragraph{Group by the labelled union.}
+Complements of spanning trees choose one edge in each of three distinct paths.
+Thus the dual rank of a set meeting $r$ paths is $\min(r,3)$.
+Complements of flats are cyclic sets of the same nullity as the original corank.
+A set is cyclic precisely when it meets all four classes or avoids occupancy one.
+Its nullity is the sum of the local excesses $(x-1)_+$, plus one if it meets all four.
+
+For a fixed union of class sizes $t$, let $U_t(y,z)$ count ordered cyclic pairs
+by their nullities. With $m=(a,b,c,1)$ and
+$\D_j F=[y^jz^j]F-[y^{j-1}z^{j+1}]F$, we have
+\[
+ \gap_j=\sum_{t\le m}\left(\prod_i\binom{m_i}{t_i}\right)\D_j U_t .
+\]
+Write $s=y+z$, $p=yz$, $C_d=\sum_{i=0}^d y^iz^{d-i}$. Nonnegative sums of
+$p^u C_d$ have nonnegative central difference and are closed under products since
+$C_iC_j=\sum_{r=0}^{\min(i,j)}p^r C_{i+j-2r}$.
+
+\paragraph{Local chains.}
+For a class of size $t\ge2$, require both sets to meet the class and weight by local
+excesses. Sorting by intersection size $q$ gives
+\[
+ L_0=(s^t-y^t-z^t)/p,\qquad L_1=t s^{t-1},\qquad
+ L_q=\binom tq p^{q-1}s^{t-q}\quad(q\ge2).
+\]
+These are chain sums by symmetry and unimodality of the binomial coefficients.
+In rows 0 and 1 the outer chain has coefficient $t$.
+If any union class is empty, both sets avoid occupancy one everywhere.
+In each other class of size at least two, remove the outer endpoints in rows 0 and 1,
+then restore the two one-sided choices in row 1 with coefficient one.
+Removing both endpoints of $C_d$ leaves $pC_{d-2}$ for $d\ge2$ and zero otherwise.
+Empty classes contribute 1 and singletons give zero. This proves the empty case.
+
+\paragraph{The singleton.}
+Otherwise the direct edge is present. It belongs to both sets or only one, giving
+$U_t=p\prod I_i+\Sym(y\prod O_i)$ over the three other classes, where
+$\Sym F=F(y,z)+F(z,y)$. Here $I=\sum L_q$, while $O$ requires the first set
+to be present and the second to avoid occupancy one. Both factors equal 1 for size one.
+For $t\ge2$ the first two rows of $O$ are $L_0-ty^{t-2}$ and
+$L_1-(t-1)y^{t-1}$, including the one-sided choice. Later rows are unchanged.
+The first row vanishes for $t=2$. Otherwise split each modified row of degree $d\ge1$ as
+\[
+ L-\alpha y^d=(L-\alpha C_d)+\alpha z C_{d-1}.
+\]
+\newpage
+\noindent
+Choosing zero, one, two or three directed terms $z C_{d-1}$ gives outside factors
+$s,2p,ps,p(y^2+z^2)$ after symmetrizing. Only the last can lose, and only when
+all three chain lengths are zero, since
+\[
+ (y^2+z^2)C_1=C_3,\qquad
+ (y^2+z^2)C_d=C_{d+2}+p^2C_{d-2}\quad(d\ge2).
+\]
+A directed term of length zero is $3z$ from size three or $z$ from size two.
+In the latter case its row is $C_1+z$. Replace the first such $z$ by $C_1$.
+The resulting term $ps C_1$ has central difference one at two and cancels the loss
+with the same multiplicity. The replacement is injective within each row tuple
+because only one all-directed choice needs it.
+
+This leaves only $t=(3,3,3,1)$. Here $p\prod I_i$ has minimum degree five,
+and the degree-four part is exactly $27p(y^2+z^2)$. Hence
+\[
+ \boxed{\gap_2=R(a,b,c)-27\binom a3\binom b3\binom c3,\qquad R(a,b,c)\ge0,}
+\]
+where $R$ sums all other union contributions. In particular $\min(a,b,c)\le2$
+suffices for log-concavity at every index. At one the union $(1,1,1,1)$ alone
+contributes $abc$, so $\gap_1\ge abc$.
+
+\paragraph{A compact polynomial.}
+Index the three lengths by $m_i$ and put $B_i=\binom{m_i}2$,
+$T_i=\binom{m_i}3$, $V_i=\binom{m_i}4$. In a single-index sum below,
+$j,k$ are the two indices other than $i$. Separating sets that contain the direct
+edge from those that omit it gives
+\begin{align*}
+ h_1&=\sum_i B_i+abc,\\
+ h_2&=\sum_i T_i+\sum_{i<j}B_iB_j+\sum_i B_i m_jm_k,\\
+ h_3&=\sum_i V_i+\sum_{i\ne j}B_i T_j+B_1B_2B_3+
+              \sum_i(T_i m_jm_k+m_iB_jB_k).
+\end{align*}
+Thus $\Phi=144(h_2^2-h_1h_3)$ is symmetric with integer coefficients.
+The three counts have degrees at most $3,4,6$, so only
+$-abc B_1B_2B_3$ in the gap reaches degree nine. Its leading term is
+$-a^3b^3c^3/8$, exactly the degree-nine part of the negative union contribution.
+\paragraph{The threshold.}
+On setting all lengths equal and collecting factors we obtain
+\[
+ 16\gap_2=n^2(n-1)\bigl(2n^4 Q(n)+49n^3-14n^2-n+2\bigr),
+ \qquad Q(n)=8+(n-2)(25-n).
+\]
+This also shows the total degree is nine. For $2\le n\le25$, $Q(n)\ge8$
+and the remainder $n^2(49n-15)+n(n-1)+2$ is positive.
+For $n\ge26$, $Q(n)=-16-(n-26)(n-1)\le-16$, so
+$n^3(2nQ(n)+49)<0$ and $-14n^2-n+2<0$. At $n=1$ the prefactor vanishes.
+This proves the classification without checking a list of parameter values.
+
+\smallskip\noindent\small
+\href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/DirectEdge.lean}{Lean proofs of the counts and threshold}
+$\cdot$ \href{https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Obstruction.lean}{Lean proof of the obstruction bound}.
+OpenAI's GPT series assisted with research, proof development, Lean formalization
+and writing. This research note has not been peer reviewed.
+\end{document}

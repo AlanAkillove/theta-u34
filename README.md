@@ -117,6 +117,8 @@ The entry point uses $j$ directly. Intermediate lemmas often use $k=j-1$.
 
 ## One direct edge
 
+[Two-page proof](paper/DirectEdge.pdf) · [TeX source](paper/DirectEdge.tex)
+
 For $\Theta(a,b,c,1)$ the last union class has at most one label.
 [DirectEdge.lean](formalization/DirectEdge.lean) therefore uses
 `short_class_gap` directly for $j\ne2$. At two it extracts just the
