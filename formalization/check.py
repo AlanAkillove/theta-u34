@@ -21,7 +21,8 @@ with TemporaryDirectory() as build:
                "TwoFaces", "Double", "Relabel", "PassivePair", "Correction", "Factor", "Ordinary",
                "Reserve", "Slices", "Share", "Rates", "Six", "Permutation", "Closure",
                "AtTwo", "Theorem",
-               "Incidence", "GraphicRank", "BinaryCycle", "Duality", "EdgeSets", "Graphic")
+               "Incidence", "GraphicRank", "BinaryCycle", "Duality", "EdgeSets", "Graphic",
+               "DirectEdge", "Obstruction")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:

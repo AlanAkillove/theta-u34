@@ -69,7 +69,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 61 modules and audits 132 dependency reports,
+The checker compiles 63 modules and audits 140 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -114,6 +114,23 @@ suffices for the weaker one-forty-eighth bound used in Lean.
 The [chain note](formalization/CHAINS.md) explains the singleton case.
 
 The entry point uses $j$ directly. Intermediate lemmas often use $k=j-1$.
+
+## One direct edge
+
+For $\Theta(a,b,c,1)$ the last union class has at most one label.
+[DirectEdge.lean](formalization/DirectEdge.lean) therefore uses
+`short_class_gap` directly for $j\ne2$. At two it extracts just the
+first three coefficients. On the diagonal, `unique_failure` proves
+failure exactly when $j=2$ and $n\ge26$, without native decision certificates.
+
+[Obstruction.lean](formalization/Obstruction.lean) gives a second expression
+for the same gap, with $R$ a nonnegative sum over labelled unions.
+
+$$
+\Delta_2(a,b,c)=R(a,b,c)-27\binom a3\binom b3\binom c3.
+$$
+
+In particular, if $\min(a,b,c)\le2$ there is no failure at any index.
 
 ## Independent finite checks
 
