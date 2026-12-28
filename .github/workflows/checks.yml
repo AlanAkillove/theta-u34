@@ -20,6 +20,7 @@ jobs:
           python checks/check_central.py
           python checks/check_routing.py
           python checks/critical.py
+          python checks/threshold.py
           git diff --exit-code
   lean:
     runs-on: ubuntu-latest

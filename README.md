@@ -13,6 +13,38 @@ possibly two. Theorems 3 and 4 on pages 7–8 decide the sign at two and give th
 
 School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China
 
+## The first failure for any fixed fourth length
+
+For every positive integer $d$, let $T(d)$ be the **first** positive $n$
+for which the flat counts of $\Theta(n,n,n,d)$ fail log-concavity.
+[The threshold theorem](formalization/Threshold.lean) proves that the only
+failure is at corank two and occurs precisely when $n\ge T(d)$.
+
+Let $\rho=8.36802796608022\ldots$ be the positive root of
+$3r^3-24r^2-9r-2=0$. Then
+
+$$
+\lfloor\rho d\rfloor+16\le T(d)\le\lfloor\rho d\rfloor+18,
+\qquad 6\le T(d+1)-T(d)\le11.
+$$
+
+All three offsets occur. The first thresholds are $T(1)=26$,
+$T(2)=33$ and $T(3)=41$. At $d=100$ the first failure is $n=853$.
+
+The proof writes $x=n-1$ and divides the gap by $x^8$ for $x>0$.
+[The remainder](formalization/Scaled.lean) divided by $x^8$ decreases
+weakly, while [the normalized cubic](formalization/Drift.lean) increases
+strictly. [Lower](formalization/Lower.lean) and [upper](formalization/Upper.lean)
+comparisons locate the crossing. Lean uses an [integer bracket](formalization/CubicFloor.lean)
+for the algebraic slope. The estimate `slope_limit` quantifies convergence
+without floating-point arithmetic.
+
+The script bisects the cubic using integers, then tests at most two gaps.
+
+~~~sh
+python checks/threshold.py 100
+~~~
+
 ## Which lengths fail at two?
 
 [Critical.failure_iff](formalization/SymmetricGap.lean) decides all four
@@ -94,7 +126,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 65 modules and audits 146 dependency reports,
+The checker compiles 71 modules and audits 159 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -169,6 +201,7 @@ python checks/profile_counts.py
 python checks/check_central.py
 python checks/check_routing.py
 python checks/critical.py
+python checks/threshold.py
 ~~~
 
 The first two scripts compare labelled enumeration and occupancy counts,
@@ -176,7 +209,8 @@ including all 35 sorted profiles with entries from zero through three.
 The third reconstructs 19,390 rows and checks the central bounds.
 The fourth tests 11,152 rows across 33 ordered profiles, comparing
 each phase separately. The fifth checks the corank-two formula against
-independent counts and tests both threshold transitions. The samples overlap. No finite test is used to
+independent counts and tests both threshold transitions. The sixth checks the threshold
+algorithm on selected lengths up to $10^{40}$. The samples overlap. No finite test is used to
 deduce an unbounded inequality.
 
 ## Build the paper

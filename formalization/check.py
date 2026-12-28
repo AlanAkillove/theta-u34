@@ -23,7 +23,8 @@ with TemporaryDirectory() as build:
                "AtTwo", "Theorem",
                "Incidence", "GraphicRank", "BinaryCycle", "Duality", "EdgeSets", "Graphic",
                "DirectEdge", "Obstruction",
-               "SymmetricGap", "TwoEdge")
+               "SymmetricGap", "TwoEdge",
+               "Scaled", "Drift", "Upper", "Lower", "CubicFloor", "Threshold")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:
