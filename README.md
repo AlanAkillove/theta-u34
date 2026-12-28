@@ -86,7 +86,10 @@ applies the resulting inequality to the graphic gap without a balance hypothesis
 For speeds $(1,20,20)$ and $d=100$, the signs of the gap at
 $x=1,5,50,400$ are $+,-,+,-$, respectively.
 [Return.lean](formalization/Return.lean) verifies this counterexample to a
-universal single threshold. The command above limits bisection to the
+universal single threshold. [ExactReturn.lean](formalization/ExactReturn.lean)
+uses six endpoint signs and the variation bound to prove that the entire
+failure set consists of $2\le x\le17$ and $x\ge392$.
+The command above limits bisection to the
 sufficient condition in Theorem 7.
 
 ## Which lengths fail at two?
@@ -170,7 +173,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 81 modules and audits 179 dependency reports,
+The checker compiles 82 modules and audits 180 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
