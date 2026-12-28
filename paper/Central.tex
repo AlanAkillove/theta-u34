@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.2 \quad 29 December 2026}
+\date{Research draft 1.3 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,13 +28,15 @@ their labelled union. Only unions with class sizes $1,3,3,3$ can give
 a negative central difference, and their contribution is exactly $-27$
 at index two. The proof uses the fact that the multiplicity in a product
 of three symmetric chains can increase by at most one at each step.
+At corank two we give a quadratic test in the product of the path lengths.
+For $(n,n,n,2)$ failure starts at $n=33$.
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
 lengths $(1,26,26,26)$~\cite{L}. Divoux, Larson, Lowen and Wang
 give the example $(1,25,26,26)$~\cite[Example~2.2]{DLLW}.
-We ask which indices can fail as all four lengths vary. Our argument
-leaves the sign at corank two open for a general choice of lengths.
+We determine which indices can fail and give a symmetric criterion
+for deciding the sign at corank two for any four positive lengths.
 
 \section{Statement and reduction}
 Take four disjoint labelled classes of sizes $m_i$ and give a set meeting $r$
@@ -384,7 +386,7 @@ Thus the off-centre count is 27 while the central count vanishes.
 
 \noindent\textit{Scope.} The proof controls the central coefficient only.
 It does not require positivity of every Schur coefficient of each
-intermediate kernel, and it does not classify the global sign at defect two.
+intermediate kernel. We now turn to the global sign at defect two.
 
 \paragraph{An alternative to the transfer.}
 For a pair of sizes $2,4$ with another size-four class in row zero,
@@ -397,6 +399,102 @@ chains together and the two inner chains together. The passive class
 costs at most $4+2=6$ units. Thus even this pair uses at most a sixth,
 and three such pairs fit in half the row.
 
+\clearpage
+\section{An exact test at corank two}
+Let $x,y,z,m$ be the elementary symmetric functions, in order, of the
+positive path lengths $a,b,c,d$. In particular $m=abcd$. Define
+\begin{align*}
+ u&=12x^2-12x-24y, & r&=12x-36,\\
+ v&=4x^3-12x^2-18xy+8x+6y^2+30y+(30-12x)z,
+ & q&=4x^2-11x-8y+20.
+\end{align*}
+Put
+\begin{align*}
+ w={}&x^4-6x^3-6x^2y+11x^2+2xy^2+28xy-6x-6y^2-30y\\
+    &+3z^2+(-4x^2+33x-5y-51)z,\\
+ A={}&r^2-24q,\qquad B=24w+uq-2vr,\qquad C=v^2-uw.
+\end{align*}
+
+\begin{theorem}\label{thm:window}
+There is a failure of log-concavity if and only if
+\[
+ \boxed{(2Am-B)^2 < B^2-4AC.}
+\]
+If so, the unique failing corank is two. Equality in the displayed comparison
+means $h_2^2=h_1h_3$.
+\end{theorem}
+
+\begin{proof}
+Write $m_i$ for the four lengths and put $b_i=\binom{m_i}2$,
+$c_i=\binom{m_i}3$, $d_i=\binom{m_i}4$.
+For a cyclic set missing a class, a nonempty class contributes at least
+one to the nullity. Thus at nullity at most three we may multiply the
+four local series with no singleton occupancies, since picking a nonconstant
+term from all four already costs four. For a set meeting all classes,
+reserve one unit of nullity and choose at least one label per class. This gives
+\begin{align*}
+ h_1&=\sum_i b_i+m,\\
+ h_2&=\sum_i c_i+\sum_{i<j}b_ib_j+m\sum_i b_i/m_i,\\
+ h_3&=\sum_i d_i+\sum_{i\ne j}b_ic_j+\sum_{i<j<k}b_ib_jb_k
+      +m\left(\sum_i c_i/m_i+\sum_{i<j}\frac{b_ib_j}{m_i m_j}\right).
+\end{align*}
+For example, if $S_j=\sum_i b_i^j$, the pair and triple sums are
+$(S_1^2-S_2)/2$ and $(S_1^3-3S_1S_2+2S_3)/6$.
+Use $\sum_{i\ne j}b_ic_j=S_1\sum_i c_i-\sum_i b_ic_i$ and reduce the
+power sums of the lengths by Newton's identities for
+$T^4-xT^3+yT^2-zT+m$. Collecting the constant and linear terms in $m$ gives
+\[
+ 24h_1=u+24m,\qquad 24h_2=v+rm,\qquad 24h_3=w+qm.
+\]
+Consequently $576\Delta_2=Am^2-Bm+C$, where $\Delta_2=h_2^2-h_1h_3$.
+The leading coefficient is strictly positive. Indeed,
+\[
+ A/24=2(x-4)^2+15(x-4)+14+8\sum_{i<j}(m_i-1)(m_j-1).
+\]
+Completing the square gives
+$2304A\Delta_2=(2Am-B)^2-(B^2-4AC)$.
+Theorem~\ref{main} handles all other positive coranks.
+\end{proof}
+
+\clearpage
+\paragraph{Interpreting the test.}
+For fixed $x,y,z$, a nonpositive discriminant excludes failure. Otherwise the
+product must lie strictly between the two roots. Only products realized by
+positive integral lengths are relevant. Varying a single path changes the
+other invariants as well, so this interval alone gives no monotonicity claim
+for a single length.
+
+\section{Three equal paths and a path of length two}
+A short path need not be a direct edge for the anomaly to persist.
+
+\begin{theorem}\label{thm:two}
+For $(n,n,n,2)$ with $n\ge1$, the flat counts are log-concave exactly when
+$n\le32$. For every $n\ge33$ the unique failure is at corank two.
+\end{theorem}
+\begin{proof}
+Substituting $(x,y,z,m)=(3n+2,3n^2+6n,n^3+6n^2,2n^3)$ into the
+quadratic identity gives
+\begin{align*}
+ 16\Delta_2 &= n F(n),\\
+ F(n)&=n^6 Q(n)+n^4(337n-351)+n^2(205n-69)+16n-4,\\
+ Q(n)&=8+(n-2)(130-4n)=-54-(n-33)(4n-6).
+\end{align*}
+At $n=1$ we have $F(1)=16$. For $2\le n\le32$ the first expression for
+$Q$ gives $Q(n)\ge8$, so all four terms of $F$ are positive.
+For $n\ge33$ the second expression gives $Q(n)\le-54$. Regroup as
+\[
+ F(n)=n^5\bigl(nQ(n)+337\bigr)+n^3(205-351n)+n(16-69n)-4 .
+\]
+Every summand is negative. Apply Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Any fixed fourth length.}
+For $(n,n,n,d)$ with fixed positive $d$, the counting formulas give
+$h_1=dn^3+O_d(n^2)$ and $h_2=O_d(n^4)$. In $h_3$ the only term of
+degree six in $n$ is $\binom n2^3$. Thus
+$\Delta_2=-dn^9/8+O_d(n^8)$, so failure eventually occurs for every
+fixed $d$. This argument does not locate the first failure for arbitrary $d$.
+
 \paragraph{Verification status.}
 Lean 4.31.0 verifies Theorem~\ref{main} and its graphic interpretation.
 The proof of \href{https://github.com/AlanAkillove/theta-u34/blob/51425af2aac3805279d39e3c063f6f29f4847b19/formalization/Graphic.lean}{\texttt{graphic\_identity}}
@@ -405,6 +503,10 @@ forces an even subgraph to use whole paths, and the terminal equations
 require an even number of them. A forest therefore contains at most one
 complete path. Deleting one edge from each additional complete path
 gives the rank formula used to identify flats with cyclic complements.
+Theorems~\ref{thm:window} and~\ref{thm:two} are formalized in
+\href{https://github.com/AlanAkillove/theta-u34/blob/6e8ee02/formalization/SymmetricGap.lean}{\texttt{SymmetricGap.lean}}
+and \href{https://github.com/AlanAkillove/theta-u34/blob/6e8ee02/formalization/TwoEdge.lean}{\texttt{TwoEdge.lean}}.
+The fixed-$d$ asymptotic observation is a paper argument.
 
 \paragraph{Use of AI.}
 OpenAI's GPT series of models assisted with the mathematical research,
