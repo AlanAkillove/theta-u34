@@ -1,8 +1,8 @@
 # Flat counts of generalized theta graphs
 
-[Read the 23-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the 24-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean classification](formalization/Classification.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.9.1 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
+**Research draft 2.0 · 29 December 2026 · Exact classification of exceptional coranks in Lean 4**
 
 For $s$ internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -13,52 +13,67 @@ possibly two. Theorems 3 and 4 on pages 7–8 decide the sign at two and give th
 
 School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China
 
-## Arbitrary path counts
+## Exact classification for any number of paths
 
-For every $s\ge4$ and every $2\le j\le s-2$, some $s$-path graphs have
-$h_{j-1}h_{j+1}>M h_j^2$ for any prescribed positive integer $M$.
-The choice of graph may depend on $j$ and $M$. In fact, every consecutive
-pair in this range can fail together by an arbitrarily large factor.
+**Theorem 13 (pages 19–21).** Fix $s\ge2$ and an integer $M\ge2s-2$.
+Call a positive corank $j$ exceptional if $h_{j-1}h_{j+1}>M h_j^2$.
+As the positive path lengths vary, the possible sets of exceptional
+coranks are exactly the empty set, any singleton in $[2,s-2]$ and
+any consecutive pair in that interval.
 
-* [ManyPaths.lean](formalization/ManyPaths.lean) extends the occupancy count
-  to any list of positive path lengths using the graphic flat definition.
-* [MovingPaths.lean](formalization/MovingPaths.lean) proves the quantitative
-  construction in Theorem 10 (page 16). Grow $j+1$ paths at comparable
-  rates and keep the remaining paths fixed.
-* [PowerPaths.lean](formalization/PowerPaths.lean) proves simultaneous failure
-  at $j,j+1$ for all sufficiently large integers $t$. Take $j+1$ paths of
-  length $t^4$, one of length $t^3$ and any nonempty fixed tail.
-* Theorem 13 (pages 19–20) gives a uniform converse. For arbitrary lengths
-  there is a constant $C_s$ depending only on $s$ such that
-  $h_{j-1}h_{j+1}>C_s h_j^2$ holds at most twice, at adjacent indices
-  in the stated range. [HighCorank.lean](formalization/HighCorank.lean)
-  counts extensions and deletions. [LinearBound.lean](formalization/LinearBound.lean)
-  assigns deletion weights depending on dual rank to prove
-  $h_{j-1}h_{j+1}\le (2s-2)h_j^2$ for $j\ge s-1$. [UniformTools.lean](formalization/UniformTools.lean)
-  checks the adjacent-index lemma. The low-corank comparison, general
-  growth exponent formula and fixed-ratio sign analysis are paper proofs.
+[Classification.lean](formalization/Classification.lean) proves both
+directions for graphic flat counts. This includes excluding every
+unintended exception in the constructions. Parallel direct edges are
+allowed. The theorem concerns a fixed threshold and the graph may depend
+on that threshold.
 
-For example, the five lengths below give negative gaps at both 2 and 3.
+* At low coranks the counts are a sum of two products' coefficients.
+  [TwoProducts.lean](formalization/TwoProducts.lean) proves their relative
+  growth order. [FullSlope.lean](formalization/FullSlope.lean) counts ways
+  to remove a label while keeping full support. Together these rule out
+  separated exceptions in [UniformLinear.lean](formalization/UniformLinear.lean).
+* At $j\ge s-1$ the weighted count in [LinearBound.lean](formalization/LinearBound.lean)
+  gives $h_{j-1}h_{j+1}\le (2s-2)h_j^2$.
+* [ExactPatterns.lean](formalization/ExactPatterns.lean) uses
+  [MovingPaths.lean](formalization/MovingPaths.lean) and
+  [PowerPaths.lean](formalization/PowerPaths.lean) for the constructions.
+  For $r$ paths of lengths at least $m$ with total length at most
+  $(2r-1)m$, plus any positive number of direct edges, only $r-1$ can
+  be exceptional at level $M\ge2r$.
+
+For five paths and level eight, the following examples realize all four sets.
+
+| Path lengths | Exceptional coranks |
+|---|---|
+| $(1000,1000,1000,100,1)$ | None |
+| $(1000,1001,1200,1,1)$ | 2 |
+| $(1000,1000,1000,1000,1)$ | 3 |
+| $(10^{10},10^{10},10^{10},10^7,1)$ | 2 and 3 |
+
+The first row fails ordinary log-concavity at both 2 and 3.
+Reproduce the table with exact integer arithmetic.
 
 ~~~sh
-python checks/many_paths.py 1000 1000 1000 100 1 --through 3
+python checks/patterns.py
 ~~~
 
 ## Arbitrarily long runs of ordinary failures
 
 For $r$ paths of length $2^r$ and one direct edge, **the number of
-consecutive failures is unbounded** as $r$ grows. Theorem 14 (pages 21–23)
+consecutive failures is unbounded** as $r$ grows. Theorem 14 (pages 22–24)
 locates a maximal run above $s-2$ and proves that its length is
 $2\log r/\log\tau+O(1)$ for a fixed $\tau>1$. The theorem also treats
 a range of exponential growth rates. Theorem 15 proves that the worst ratio for $j\ge s-1$
-grows **linearly** with $s$. This forces the factor $C_s$ in Theorem 13
-to grow at least linearly. Its optimal order over all coranks is open.
+grows **linearly** with $s$. Thus the least integer threshold above which
+the entire classification holds at every level has order $\Theta(s)$.
+The optimal leading constant is open.
 
 The direct edge splits cyclic complements into two families with different
 local growth rates. [DirectPowers.lean](formalization/DirectPowers.lean)
 proves their exact generating formula. [RunExample.lean](formalization/RunExample.lean)
 proves the three strict inequalities at coranks 7, 8 and 9 for $r=8$.
-The asymptotic arguments of Theorems 14 and 15 remain paper proofs.
+The asymptotic arguments of Theorems 14 and 15, the general growth exponent
+formula and the fixed-ratio sign analysis remain paper proofs.
 
 | Long paths | Common length | Failures through corank $2r$ |
 |---:|---:|---|
@@ -260,7 +275,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 102 modules and audits 221 dependency reports,
+The checker compiles 110 modules and audits 236 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -339,6 +354,7 @@ python checks/threshold.py
 python checks/phase.py
 python checks/many_paths.py
 python checks/runs.py
+python checks/patterns.py
 ~~~
 
 The first two scripts compare labelled enumeration and occupancy counts,
@@ -347,7 +363,7 @@ The third reconstructs 19,390 rows and checks the central bounds.
 The fourth tests 11,152 rows across 33 ordered profiles, comparing
 each phase separately. The fifth checks the corank-two formula against
 independent counts and tests both threshold transitions. The sixth checks the threshold
-algorithm on selected lengths up to $10^{40}$. The remaining scripts check the ray search, general support counts and the two powers via a coefficient recurrence. The samples overlap. No finite test is used to
+algorithm on selected lengths up to $10^{40}$. The remaining scripts check the ray search, general support counts, the two powers via a coefficient recurrence and the five-path examples. The samples overlap. No finite test is used to
 deduce an unbounded inequality.
 
 ## Build the paper

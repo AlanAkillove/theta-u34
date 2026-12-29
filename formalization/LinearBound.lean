@@ -41,7 +41,7 @@ theorem pay (xs : List Nat) (s j : Nat) (len : xs.length=s)
     omega
   next => contradiction
 
-theorem cost (xs : List Nat) (s j E : Nat) (len : xs.length=s)
+theorem deletion_cost (xs : List Nat) (s j E : Nat) (len : xs.length=s)
     (two : 2≤s) (avail : j+s≤E) (high : s-1≤j) :
     E*weighted s j xs ≤ xs.sum*weighted s j xs+
       ((E-(j+s-2))*(2*s-2))*mark j xs := by
@@ -112,7 +112,7 @@ theorem weighted_step (ns : List Nat) (j : Nat) (pos : ∀ n ∈ ns, 0<n) (two :
   have b := box_mono ns (f:=fun xs => ns.sum*weighted ns.length j xs)
     (g:=fun xs => xs.sum*weighted ns.length j xs+
       ((ns.sum-(j+ns.length-2))*(2*ns.length-2))*mark j xs)
-    (fun xs eq => cost xs ns.length j ns.sum eq two avail high)
+    (fun xs eq => deletion_cost xs ns.length j ns.sum eq two avail high)
   rw [scale_box] at a
   rw [scale_box,box_add,scale_box ns ((ns.sum-(j+ns.length-2))*(2*ns.length-2))] at b
   rw [← mass] at b

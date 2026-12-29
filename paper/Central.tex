@@ -17,18 +17,17 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.9.1 \quad 29 December 2026}
+\date{Research draft 2.0 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 For four paths, flat counts are log-concave except possibly at corank
 two. A single type of labelled union accounts for the obstruction.
 For $(n,n,n,d)$ we locate the first failure and determine its step sizes.
-For $s$ paths every corank from $2$ to $s-2$ can fail by an arbitrarily
-large factor. For arbitrary lengths, violations beyond a factor depending only
-on $s$ occur at most twice, at consecutive coranks. Every consecutive
-pair in this range is attainable. Ordinary failures occur in arbitrarily
-long consecutive runs (Theorem~\ref{thm:runs}).
+For $s$ paths and any integer $M\ge2s-2$, the coranks with
+$h_{j-1}h_{j+1}>M h_j^2$ form the empty set, a singleton or a consecutive
+pair in $[2,s-2]$. Every such set occurs. The linear order of the
+threshold is optimal. Ordinary failures can form arbitrarily long runs.
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
@@ -1124,62 +1123,136 @@ This last theorem is on paper. It is pointwise in the corank and does
 not give one cutoff simultaneously for all growing coranks.
 
 \clearpage
-\section{A uniform bound for arbitrary lengths}
+\section{Which coranks can be exceptional?}
 
-The two-position restriction has a finite version. It needs no assumption
-on the relative growth of the paths or on the size of the corank.
+Call a positive corank $j$ exceptional at level $M$ if
+$h_{j-1}h_{j+1}>M h_j^2$. We allow parallel direct edges and arbitrary
+positive integer path lengths.
 
 \begin{theorem}\label{thm:uniform}
-For each $s\ge2$ there is a finite constant $C_s$ such that for every
-choice of $s$ positive path lengths the set
+Fix $s\ge2$ and an integer $M\ge2s-2$. As the $s$ lengths vary, the
+possible sets of exceptional coranks are exactly
 \[
- \{j\ge1:h_{j-1}h_{j+1}>C_s h_j^2\}
+ \varnothing,\qquad \{j\}\quad(2\le j\le s-2),\qquad
+ \{j,j+1\}\quad(2\le j\le s-3).
 \]
-lies in $[2,s-2]$ and contains at most two integers. If there are two,
-they are consecutive. Every such pair occurs for $s\ge5$.
 \end{theorem}
 
 \begin{proof}
-At corank one, each flat of corank two is the intersection of two
-distinct hyperplanes: extend a basis of the flat to a basis of the
-matroid and omit either of the two new elements before taking closure.
-Hence $h_2\le\binom{h_1}{2}$. If the rank is less than two, $h_2=0$.
-
-\paragraph{Low coranks.}
-Order the lengths $m_1=M\ge m_2\ge\cdots\ge m_s$. Suppose $M\ge2s$.
-Set
+\emph{Two products.}
+Write $E=\sum m_i$, $N=E-s$, and set
 \[
- B=\prod_{i=2}^s m_i,\qquad
- V_j=\prod_{i=1}^{j}\max(1,m_i^2/M),\qquad
- H_j=M^j\max(B,V_j)\qquad(1\le j\le s-1).
+ D_m(z)=\frac{(1+z)^m-1}{z},\qquad
+ A(z)=\prod_{i=1}^s D_{m_i}(z),\qquad
+ P(z)=\prod_{i=1}^s(1+D_{m_i}(z)-m_i).
 \]
-We claim $c_s H_j\le h_j\le b_s H_j$ with
-$c_s=(2^s s!\,4^s)^{-1}$ and $b_s=(s+1)^s$.
-On full support, one choice per class and $j-1$ extra choices
-cost at most $M^jB$ per occupancy. On proper support with $l$ occupied
-classes the bound is $M^{j-l}\prod_{i=1}^l m_i^2\le M^j V_j$.
-There are at most $(s+1)^s$ occupancies.
-
-For the lower bound on full support, take $j$ labels in the first class
-and one in each other class. For proper support take the first $l$
-classes with $l\le j$ maximal such that $m_l^2>M$. Take a pair in each
-and put all $j-l$ extras in the first. Such an $l$ exists and every
-chosen class has length at least two. The first class needs at most $s$
-labels. Use $\binom{M}{k}\ge(M/2)^k/k!$ there and
-$\binom{m}{2}\ge m^2/4$ elsewhere.
-
-The factors of $V$ are nonincreasing and at least one. Thus $V$ is
-nondecreasing and log-concave. For $2\le j\le s-2$ a violation
-$H_{j-1}H_{j+1}>H_j^2$ requires
+Use subscripts for coefficients and set $A_{-1}=0$. For $0\le j<s$,
 \[
- V_{j-1}<B<V_{j+1}.
+ h_j=P_j+A_{j-1}.
 \]
-Indeed, otherwise all three values use the same branch of the maximum.
-Two indices separated by at least two cannot both satisfy this strict
-condition. Outside these positions the ratio is at most $(b_s/c_s)^2$.
-When $M<2s$ there are fewer than $2s^2$ edges, so the trivial bound
-$2^{4s^2}$ suffices. Every corank up to the rank is attained by taking
-closures of subsets of a basis.
+Indeed $P$ excludes singletons and $A$ requires full support. Their
+overlap requires at least two labels in every class, hence excess at
+least $s$. Only full support contributes the extra unit of nullity.
+
+Both coefficient sequences are log-concave, and
+\begin{equation}\label{eq:order}
+ A_v P_u\le A_u P_v\qquad(0\le u\le v).
+\end{equation}
+Here is a short proof. For a sequence $a$ extended by zero to negative
+indices, use the matrix $T_a(i,j)=a_{j-i}$ for $i,j\ge0$. A log-concave
+sequence with interval support has all order-two minors nonnegative,
+by multiplying adjacent ratio comparisons inside the support. The property
+is preserved by matrix multiplication. Indeed, expanding any such minor
+and pairing the two orders of each pair of intermediate indices gives
+a sum of products of minors. All sums here are finite for fixed columns.
+
+The coefficients of $D_m$ are a binomial row with its initial entry
+removed. Reducing the new constant term from $m$ to $1$ preserves
+log-concavity. Since convolution corresponds to multiplying the matrices,
+both products have the claimed property. The two rows for a single
+factor, before and after this reduction, also have nonnegative order-two
+minors. Multiplying on the right by the matrix for the remaining factors
+preserves this comparison. Replace one factor at a time. All intermediate
+products have positive coefficients precisely in degrees $0$ through $N$,
+so the successive comparisons compose to give \eqref{eq:order}.
+
+\paragraph{A necessary switch.}
+Put $L=2s-3$. For $1\le j\le s-2$, the product $h_{j-1}h_{j+1}$ has
+four terms. The two pure terms are bounded by $P_j^2$ and $A_{j-1}^2$.
+Also $P_{j-1}A_j\le A_{j-1}P_j$ by \eqref{eq:order}. Thus an exception
+requires $A_{j-2}P_{j+1}>Lh_j^2$, excluding $j=1$. In particular
+\begin{equation}\label{eq:switch}
+ P_{j+1}>L A_j,\qquad A_{j-2}>L P_{j-1}.
+\end{equation}
+Otherwise log-concavity of $A$ or $P$ bounds this last term by $Lh_j^2$.
+
+\clearpage
+\paragraph{No second switch after a gap.}
+On full support, count additions of a missing label at excess $i$.
+There are $N-i$ choices per set. At excess $i+1$ we may delete exactly
+the labels in nonsingleton classes. A class of size $b\ge2$ contributes
+$b$ choices and $b-1$ units of excess, so
+\begin{equation}\label{eq:slopes}
+ (i+1)A_{i+1}\le (N-i)A_i\le 2(i+1)A_{i+1}
+ \qquad(0\le i\le N).
+\end{equation}
+Suppose now that $j+2\le k\le s-2$ and both $j,k$ are exceptional.
+Then $h_{k+1}>0$ implies $N\ge k$. Put $v=N-k+2$. We have
+$N-j=v+k-j-2\le Lv$ and $2(k-1)\le L$. Combining
+\eqref{eq:slopes} with the two outer inequalities from
+\eqref{eq:switch} gives
+\begin{align*}
+ A_{j+1}&\le (N-j)A_j\le Lv A_j<vP_{j+1},\\
+ L A_{k-1}&\ge v A_{k-2}>LvP_{k-1}.
+\end{align*}
+Since $P_{j+1}>0$, this contradicts
+$A_{k-1}P_{j+1}\le A_{j+1}P_{k-1}$. This proves the restriction at low
+coranks. We prove below that $j\ge s-1$ is never exceptional.
+
+\paragraph{Isolating one corank.}
+Take $r$ lengths $n_1,\ldots,n_r\ge m\ge1$ and any positive number of
+direct edges. Additional parallel copies preserve all flat counts.
+Indeed a flat contains either all copies or none, and identifying the
+copies preserves rank. Thus one direct edge suffices, and the exclusion
+just mentioned leaves only $2\le j\le r-1$ at any level $M\ge2r$.
+
+We claim that if $\sum n_i\le(2r-1)m$, only $r-1$ can be exceptional.
+Use $A,P$ for the products over the $r$ lengths, since the direct edge
+contributes a factor of one to both. For $i<r$, every term of $P_i$
+uses a constant term in at least one factor. Restoring the constant
+terms to the path lengths gives $mP_i\le A_i$. By \eqref{eq:slopes}
+applied to the $r$ lengths (or by vanishing beyond the degree), for $1\le i<r$ we have
+\[
+ mP_i\le A_i\le \Big(\sum n_i\Big)A_{i-1}\le(2r-1)m A_{i-1}.
+\]
+For $j<r-1$ this contradicts the first inequality in \eqref{eq:switch}
+with $i=j+1$ and $L=2r-1$.
+
+To realize $\{j\}$, take $r=j+1$ equal long paths and $s-r$ direct
+edges. Theorem~\ref{thm:moving} forces the desired exception for all
+sufficiently large common lengths. For $\{j,j+1\}$ use the construction
+of Theorem~\ref{thm:degrees}. The restriction on separated indices
+excludes every other position. Taking all lengths one gives rank one
+and the empty exceptional set.
+
+\paragraph{Five paths at level eight.}
+Here are all four possibilities. The two middle columns give
+$h_{j-1}h_{j+1}/h_j^2$ rounded to three decimal places.
+The script \texttt{checks/patterns.py} compares the integers exactly.
+\begin{center}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Lengths & $j=2$ & $j=3$ & Exceptions \\
+\midrule
+$(1000,1000,1000,100,1)$ & 1.079 & 1.883 & $\varnothing$ \\
+$(1000,1001,1200,1,1)$ & 26.235 & 0.017 & $\{2\}$ \\
+$(1000,1000,1000,1000,1)$ & 0.666 & 18.185 & $\{3\}$ \\
+$(10^{10},10^{10},10^{10},10^7,1)$ & 56.074 & 58.848 & $\{2,3\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row fails ordinary log-concavity twice even though neither
+index is exceptional at level eight.
 
 \clearpage
 \paragraph{High coranks.}
@@ -1230,15 +1303,19 @@ $(j+s-1)h_{j+1}\le RL h_j$. Together with the first count this proves
 \[
  h_{j-1}h_{j+1}\le (2s-2)h_j^2 \qquad(j\ge s-1).
 \]
-Take $C_s$ to be the maximum of this constant and the two low-corank
-bounds. The examples of Theorem~\ref{thm:degrees} eventually exceed
-$C_s$ at both prescribed positions, proving sharpness.
+This proves the remaining exclusion and completes the classification.
 \end{proof}
 
-\paragraph{Verification and limitations.}
-\texttt{HighCorank.lean} verifies the first count and unweighted removal.
-\texttt{LinearBound.lean} proves the weighted bound for graphic flats. \texttt{UniformTools.lean} checks the adjacent-index
-lemma for integer weights. The low-corank comparison remains a paper proof.
+\paragraph{Lean verification.}
+The theorem \texttt{classification} in \texttt{Classification.lean}
+is an equivalence for an arbitrary predicate on positive coranks.
+\texttt{TwoProducts.lean} proves the order comparison by convolution,
+\texttt{FullSlope.lean} proves the decomposition and deletion bounds,
+and \texttt{UniformLinear.lean} combines the switch argument with
+the weighted count in \texttt{LinearBound.lean}.
+\texttt{ExactPatterns.lean} verifies the three realizations directly for
+graphic flat counts, including the exclusion of unintended exceptions.
+The threshold $2s-2$ suffices. Its leading constant may admit improvement.
 
 \clearpage
 \section{Arbitrarily long runs of ordinary failures}
@@ -1378,11 +1455,12 @@ This traps both endpoints of the run as claimed.
 \begin{theorem}\label{thm:factor}
 Let $x_1$ minimize $A(u)/u$. Write $K_s$ for the supremum of
 $h_{j-1}h_{j+1}/h_j^2$ over all $s$-path graphs and $j\ge s-1$ with
-$h_j>0$. Then
+$h_j>0$. Let $C_s$ be the least positive integer threshold for which
+Theorem~\ref{thm:uniform} holds at every integer level at or above it. Then
 \[
- \liminf_{s\to\infty}K_s/s\ge x_1/12,\qquad K_s\le2s-2,\qquad K_s\le C_s
+ \liminf_{s\to\infty}K_s/s\ge x_1/12,\qquad K_s\le C_s\le2s-2.
 \]
-for any choice of constants in Theorem~\ref{thm:uniform}.
+In particular $C_s=\Theta(s)$.
 \end{theorem}
 \begin{proof}
 The two upper bounds follow from the weighted count and the location
