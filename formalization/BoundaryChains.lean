@@ -36,19 +36,26 @@ theorem ordinary_recovery (a b x y u v k : Nat)
     t+n = 2*mid ∧
     1 ≤ delta (extend n (triple (a-2) (x+2*u) (y+2*v))) mid := by
   obtain ⟨he,_⟩ := pair_loss x y (b-a) k degree loss
+  -- Join the short endpoint to the first passive chain without
+  -- contracting. Spend all surplus contractions on the second join.
+  let l := u+v-1
+  have hx : l ≤ x+2*u := by unfold l; omega
+  have hy : l ≤ y+2*v := by unfold l; omega
+  have path : 0 ∈ paths (a-2) (x+2*u) (y+2*v) l := by
+    rw [mem_paths, admissible]
+    omega
+  have witness : 1 ≤ count (a-2) (x+2*u) (y+2*v) l := by
+    unfold count
+    exact List.length_pos_of_mem path
   dsimp
   refine ⟨by omega, by split <;> omega, ?_⟩
-  split
-  · rw [tight _ _ _ _ (by omega)]
-    exact Int.le_refl _
-  · rw [four_centre _ _ _ _ _ (by omega)]
-    by_cases h : u+v = 1
-    · rw [show ((b-3+(u+v):Nat):Int) - ((b-2:Nat):Int) = (↑(0:Nat):Int) by omega,
-          triple_delta _ _ _ _ (by omega), first_slope _ _ _ _ (by omega) (by omega) (by omega)]
-      exact Int.le_refl _
-    · rw [show ((b-3+(u+v):Nat):Int) - ((b-2:Nat):Int) = (↑(1:Nat):Int) by omega,
-          triple_delta _ _ _ _ (by omega), count_formula, stop]
-      omega
+  rw [four_centre _ _ _ _ _ (by split <;> omega)]
+  have idx : ((if u+v=0 then b-4 else b-3+(u+v) : Nat) : Int) -
+      ((if u+v=0 then b-4 else b-2 : Nat) : Int) = (l : Int) := by
+    unfold l
+    split <;> omega
+  rw [idx, triple_delta _ _ _ _ (by omega)]
+  omega
 
 /-- Correction for the equal-direction part. The second inner chain
 at b has a further p^2 shift in the second branch. -/

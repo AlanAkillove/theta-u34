@@ -1,6 +1,6 @@
 # Reading the four-path proof
 
-[Seven-page paper](paper/FourPaths.pdf) · [Direct edge](paper/DirectEdge.pdf) · [Further results](EXTENSIONS.md)
+[Seven-page paper](paper/FourPaths.pdf) 路 [Direct edge](paper/DirectEdge.pdf) 路 [Further results](EXTENSIONS.md)
 
 Start with the obstruction on page 1. Section 2 explains why complete
 symmetric chains have a nonnegative central difference. Section 4 finishes
@@ -111,21 +111,32 @@ RunExample.lean are outside this import closure.
 | Boundary bound and global inequality | [boundary_paid and log_concave](formalization/Closure.lean) |
 | Local exception and combined theorem | [four_paths](formalization/Theorem.lean) |
 
-**How the six pairs fit.** A low endpoint contributes only on the
-lowest degree of its class. If a class has size two, at most three
-ordinary pairs can lose. When several size-four partners compete,
-[special_share](formalization/Share.lean) sums the two inner copies and
-the outer chain together, giving a one-sixth bound for each competing
-pair. The seven-page paper uses this grouping on page 6. The longer draft also describes a transfer between chains. For the
-same-direction correction a single copy of the second inner chain
-suffices for the weaker one-forty-eighth bound used in Lean.
-The [chain note](formalization/CHAINS.md) explains the singleton case.
+**A path for a loss (page 5).** After the two passive chains shorten
+by $2u,2v$, the loss equation fixes their remaining total length.
+[ordinary_recovery](formalization/BoundaryChains.lean) chooses the first
+join index zero and the second index $j=\max(0,u+v-1)$.
+The inequalities $j\le u$ and $j\le v$ put this path inside the admissible
+interval. Lean proves membership in the list of paths directly.
+[ordinary_refund](formalization/Ordinary.lean) uses the resulting central
+coefficient bound. The construction is on chain terms. It does not
+give an injection between arbitrary pairs of labelled cyclic sets.
+
+**Adding the six bounds (page 6).** In [positive_six](formalization/Six.lean)
+each triangular face uses at most one sixth of the row. Each edge occurs
+twice. In the presence of a size-two class in row zero, only its incident
+edges can lose. The [size-four estimate](formalization/Share.lean) keeps
+the outer and inner copies together. In zero_six, a spoke exceeding one
+sixth forces both other spokes below one eighth or equal to it.
+The same-direction correction in [Correction.lean](formalization/Correction.lean)
+uses a single copy of the second inner chain for the weaker one-forty-eighth
+bound sufficient in Lean. The [chain note](formalization/CHAINS.md)
+explains the singleton case.
 
 The entry point uses $j$ directly. Intermediate lemmas often use $k=j-1$.
 
 ## One direct edge
 
-[Two-page proof](paper/DirectEdge.pdf) · [TeX source](paper/DirectEdge.tex)
+[Two-page proof](paper/DirectEdge.pdf) 路 [TeX source](paper/DirectEdge.tex)
 
 For $\Theta(a,b,c,1)$ the last union class has at most one label.
 [DirectEdge.lean](formalization/DirectEdge.lean) therefore uses

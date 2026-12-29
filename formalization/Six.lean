@@ -10,26 +10,28 @@ theorem regular_rate {I E : Int} {a b c d : Axis} (pos : 0≤I)
   · omega
 
 theorem positive_six (I A B C D E F : Int) (a b c d : Axis)
-    (pos : 0≤I) (ha : 0<a.2) (ab : a.2≤b.2) (bc : b.2≤c.2) (cd : c.2≤d.2)
+    (pos : 0≤I) (ha : 0<a.2) (ab : a.2≤b.2) (bc : b.2≤c.2) (_cd : c.2≤d.2)
     (hA : Rated I A a b c d) (hB : Rated I B a c b d) (hC : Rated I C a d b c)
     (hD : Rated I D b c a d) (hE : Rated I E b d a c) (hF : Rated I F c d a b) :
     0≤12*I+3*(A+B+C+D+E+F) := by
-  obtain ⟨pa,la,_⟩ := regular_rate pos hA ha
-  obtain ⟨pb,_,qb⟩ := regular_rate pos hB ha
-  obtain ⟨pc,_,qc⟩ := regular_rate pos hC ha
-  obtain ⟨pd,ld,qd⟩ := regular_rate pos hD (by omega)
-  obtain ⟨pe,_,qe⟩ := regular_rate pos hE (by omega)
-  obtain ⟨pf,_,qf⟩ := regular_rate pos hF (by omega)
-  by_cases full : A<0 ∧ D<0
-  · have u := la full.1
-    have v := ld full.2
-    have := qb (by omega)
-    have := qc (by omega)
-    have := qd (by omega)
-    have := qe (by omega)
-    have := qf (by omega)
-    omega
-  · omega
+  -- Sum over triangular faces. Each edge occurs twice.
+  have face {x y z : Nat} {P Q R : Int} (hx : 0<x)
+      (p : 0 ≤ 12*I+15*P ∧ (P<0 → x+2≤y) ∧ (5≤y → 0≤12*I+21*P))
+      (q : 0 ≤ 12*I+15*Q ∧ (Q<0 → x+2≤z) ∧ (5≤z → 0≤12*I+21*Q))
+      (r : 0 ≤ 12*I+15*R ∧ (R<0 → y+2≤z) ∧ (5≤z → 0≤12*I+21*R)) :
+      0 ≤ 12*I+6*(P+Q+R) := by omega
+  have hb : 0<b.2 := by omega
+  have u := regular_rate pos hA ha
+  have v := regular_rate pos hB ha
+  have w := regular_rate pos hC ha
+  have r := regular_rate pos hD hb
+  have s := regular_rate pos hE hb
+  have t := regular_rate pos hF (by omega)
+  have := face ha u v r
+  have := face ha u w s
+  have := face ha v w t
+  have := face hb r s t
+  omega
 
 theorem small_rate {I E : Int} {a b c d : Axis} (pos : 0≤I)
     (h : Rated I E a b c d) :
@@ -56,20 +58,18 @@ theorem zero_six (I A B C D E F : Int) (a b c d : Axis)
   obtain ⟨pa,qa,sa⟩ := small_rate pos hA
   obtain ⟨pb,qb,sb⟩ := small_rate pos hB
   obtain ⟨pc,qc,sc⟩ := small_rate pos hC
-  by_cases u : b=(2,2)
-  · have := sb (.inl u)
-    have := sc (.inl u)
-    by_cases v : c=(2,2) ∨ d=(2,2)
-    · have := sa v; omega
-    · have := qb (fun e => v (.inl e)); have := qc (fun e => v (.inr e)); omega
-  · have := qa u
-    by_cases v : c=(2,2)
-    · have := sc (.inr v)
-      by_cases w : d=(2,2)
-      · have := sb (.inr w); omega
-      · have := qc w; omega
-    · have := qb v; omega
-
+  -- Above a sixth, the partner must be the only size-four one.
+  -- Each other edge then saves a twenty-fourth of the row.
+  have spare {P Q R : Int} {y z : Axis}
+      (hs : y=(2,2) ∨ z=(2,2) → 0≤12*I+6*P)
+      (hq : y≠(2,2) → 0≤12*I+8*Q) (hr : z≠(2,2) → 0≤12*I+8*R)
+      (h : 12*I+6*P < 0) : 0≤12*I+8*Q ∧ 0≤12*I+8*R :=
+    ⟨hq (fun e => (Int.not_le.mpr h) (hs (.inl e))),
+     hr (fun e => (Int.not_le.mpr h) (hs (.inr e)))⟩
+  have := spare sa qb qc
+  have := spare sb qa qc
+  have := spare sc qa qb
+  omega
 
 def Simple (I E : Int) (a b : Axis) := E<0 → lowAt a ∧ lowAt b ∧ 0≤12*I+4*E
 
