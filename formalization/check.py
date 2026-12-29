@@ -29,7 +29,8 @@ with TemporaryDirectory() as build:
                "Return", "Moments", "Variation", "AllRays", "ExactReturn",
                "Chord", "Ascent", "Phase", "Heron", "Geometry",
                "ManyPaths", "PathBudget", "PathWitness", "MovingPaths",
-               "MarkedPath", "Adjacent", "DoubleLoss", "PowerPaths", "UniformTools")
+               "MarkedPath", "Adjacent", "DoubleLoss", "PowerPaths", "UniformTools",
+               "DirectPowers", "RunExample", "Transfers", "Completion", "HighCorank")
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     for name in modules:

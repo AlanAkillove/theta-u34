@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.8 \quad 29 December 2026}
+\date{Research draft 1.9 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,7 +27,8 @@ For $(n,n,n,d)$ we locate the first failure and determine its step sizes.
 For $s$ paths every corank from $2$ to $s-2$ can fail by an arbitrarily
 large factor. For arbitrary lengths, violations beyond a factor depending only
 on $s$ occur at most twice, at consecutive coranks. Every consecutive
-pair in this range is attainable (Theorem~\ref{thm:uniform}).
+pair in this range is attainable. Ordinary failures occur in arbitrarily
+long consecutive runs (Theorem~\ref{thm:runs}).
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
@@ -1195,14 +1196,16 @@ the support and increase nullity by one.
 \item If any classes are empty, add one label in \emph{each} of them.
 The local excesses stay unchanged and full support contributes one new
 unit of nullity. The number of choices is the product of the lengths
-of the empty classes, at least their maximum and hence at least $U/s$.
+of the $e$ empty classes, at least their maximum and hence at least $U/e$.
 \end{itemize}
-Give the second operation weight $s$. Each source sends weight at least
-$A+U\ge R$. A target of nullity $j$ has at most $j+s-1$ predecessors
-of the first kind. For the second kind the removed labels are determined
-by a subset of its singleton classes. Therefore
+Give the second operation weight $e$. Each source sends weight at least
+$A+U\ge R$. A target $Y$ with $t$ singleton classes receives at most
+$|Y|-t$ from the first operation. A predecessor of the second kind had
+proper support and hence no singletons. It is uniquely recovered by
+removing \emph{all} singleton labels from $Y$, so contributes at most $t$.
+Thus
 \[
- R h_{j-1}\le (j+s-1+s2^s)h_j .
+ R h_{j-1}\le (j+s-1)h_j .
 \]
 
 Now start at nullity $j+1$ and remove a label without changing support.
@@ -1214,22 +1217,187 @@ of nullity $j$. The inverse operation has at most $E-j$ choices, so
 \[
  (j+2-s)h_{j+1}\le (E-j)h_j .
 \]
-Combining these bounds and using $E-j=R+s-2\le sR$ gives
+Multiplying gives
 \[
- h_{j-1}h_{j+1}\le s(2s-2+s2^s)h_j^2 .
+ R(j+2-s) h_{j-1}h_{j+1}\le (j+s-1)(E-j)h_j^2 .
 \]
+Since $(E-j)/R=1+(s-2)/R\le s/2$ and $(j+s-1)/(j+2-s)\le 2s-2$,
+we obtain $h_{j-1}h_{j+1}\le s(s-1)h_j^2$.
 Take $C_s$ to be the maximum of this constant and the two low-corank
 bounds. The examples of Theorem~\ref{thm:degrees} eventually exceed
 $C_s$ at both prescribed positions, proving sharpness.
 \end{proof}
 
 \paragraph{Verification and limitations.}
-\texttt{UniformTools.lean} verifies the nullity shift on filling empty
-classes, the removal budget and the adjacent-index lemma for integer
-weights (fractions can be cleared by common scaling). The full double
-count and weight comparison in Theorem~\ref{thm:uniform} are paper
-arguments. The constant is deliberately coarse. The theorem does not
-rule out additional violations with ratio between one and $C_s$.
+\texttt{HighCorank.lean} verifies both counts and the high-corank bound
+for graphic flats. \texttt{UniformTools.lean} checks the adjacent-index
+lemma for integer weights. The low-corank comparison remains a paper proof.
+
+\clearpage
+\section{Arbitrarily long runs of ordinary failures}
+\label{sec:runs}
+
+Call $j$ a failure if $h_{j-1}h_{j+1}>h_j^2$. Take $r$ paths of the same
+length $m$ and one direct edge, so $s=r+1$. In the cyclic complement
+of a flat, absence of the direct edge forces every occupied class to have
+size at least two. Presence of that edge forces every class to be occupied
+and contributes one to nullity. Thus, with $D(z)=((1+z)^m-1)/z$,
+\[
+ H(z)=(1+D(z)-m)^r+zD(z)^r .
+\]
+For example, eight paths of length $256$ and a direct edge give failures
+at $7,8,9$. The last two already exceed $s-2$. The formula and these
+strict inequalities are verified in \texttt{DirectPowers.lean} and
+\texttt{RunExample.lean}. The following asymptotic results are paper proofs.
+
+Put $A_m(z)=D(z/m)/m$, $B_m=A_m-1+1/m$. Exactly,
+\begin{equation}\label{eq:two}
+ \frac{h_j}{m^{r+j}}=[z^j]B_m(z)^r+\frac1m[z^{j-1}]A_m(z)^r .
+\end{equation}
+The limiting series are $A(z)=(e^z-1)/z$ and $B(z)=A(z)-1$.
+For $\lambda>1$ let $x,y$ minimize $A(u)/u^\lambda,B(u)/u^\lambda$
+over $u>0$, respectively. Write $p=A(x)/x^\lambda$, $q=B(y)/y^\lambda$,
+$\tau=x/y$ and $p_1=\min_{u>0}A(u)/u$.
+
+\begin{theorem}\label{thm:runs}
+Fix $1<a<2p_1$. There is a unique $\lambda>1$ with $p/q=a$.
+For any integer lengths $m=m_r$ with $m/a^r$ bounded above and bounded
+away from zero, the maximal run of consecutive failures containing
+$\lfloor\lambda r\rfloor$ exists for all sufficiently large $r$. Its endpoints are
+\[
+ \lambda r-\frac{\log r}{\log\tau}+O(1)
+ \quad\text{and}\quad
+ \lambda r+\frac{\log r}{\log\tau}+O(1).
+\]
+In particular $m=2^r$ gives arbitrarily long runs entirely above $s-2$.
+\end{theorem}
+
+\begin{proof}
+For $F=A,B$ tilt the coefficients to probabilities
+$\Pr(X=d)=([z^d]F(z))\,u^d/F(u)$ for $d\ge0$.
+The derivative of $\log F(u)$ with respect to $\log u$ is the mean
+$\mu_F(u)$, and its second derivative is the positive variance.
+The mean increases from the least exponent to infinity. Hence the minima
+are unique, at mean $\lambda$. Conditioning the $A$ law on $X>0$ gives the
+$B$ law, so $x>y$. Differentiating at the minima gives
+\[
+ \frac{d}{d\lambda}\log(p/q)=\log(y/x)<0 .
+\]
+As $\lambda\downarrow1$, $y\sim3(\lambda-1)$, so $q\to1/2$ and $p\to p_1$.
+We have $p_1>1$ since $A(u)/u\ge1/u+1/2+u/6$.
+As $\lambda\to\infty$, $1<p/q\le A(y)/B(y)\to1$. This proves the
+parameter assertion.
+
+\clearpage
+
+
+\paragraph{A local estimate.}
+For either tilted law let $u$ be its minimizing point and $\sigma^2$
+its variance. We also allow $\lambda=1$ for $A$. For any fixed $C$,
+uniformly for $|d|\le C\log r$ with $r\lambda+d$ integral,
+\begin{equation}\label{eq:local}
+ [z^{r\lambda+d}]F(z)^r=
+ \frac{(F(u)/u^\lambda)^r u^{-d}}{\sqrt{2\pi r}\,\sigma}
+ \left(1+\frac{P_F(d)}r+o(r^{-1})\right),
+\end{equation}
+where $P_F$ is quadratic with leading coefficient $-1/(2\sigma^2)$.
+
+Indeed, after tilting, the probability of the indicated sum of $r$
+independent copies is the integral of $\chi(w)^r e^{-idw}$ against
+$dw/(2\pi)$ on $[-\pi,\pi]$, by orthogonality. Here
+$\chi(w)=\mathbb E e^{iw(X-\lambda)}$. Consecutive support gives
+$|\chi(w)|<1$ off zero on this interval. Near zero, analyticity gives
+\[
+ \log\chi(w)=-\sigma^2 w^2/2+i c_3 w^3+c_4 w^4+O(|w|^5)
+\]
+with real constants. Thus $|\chi(w)|\le e^{-c w^2}$ near zero for some
+$c>0$. With $v=w\sqrt r$ the part $|v|>\log r$ is smaller than every
+inverse power of $r$. On the remaining interval the integrand divided
+by $e^{-\sigma^2 v^2/2}$ equals, with $L=c_3v^3-dv$,
+\[
+ 1+iL/\sqrt r+(c_4v^4-L^2/2)/r
+ +O((1+\log r)^{12}r^{-3/2}).
+\]
+The odd term integrates to zero, and the normalized Gaussian second
+moment is $1/\sigma^2$. Undoing the tilt proves \eqref{eq:local}.
+
+The same expansion holds with $F_m$ on the left. In degree $l<m$ the
+relative loss from $A$ to $A_m$ is
+$1-\prod_{i=0}^l(1-i/m)\le l(l+1)/(2m)$, and the bound still holds
+for $l\ge m$. Including the extra constant $1/m$ for $B_m$, the series
+of absolute coefficient differences at $u$ is $O(1/m)$. Telescoping
+the powers gives an error bounded by
+$u^{-r\lambda-d}O(r/m)(F(u)+O(1/m))^{r-1}$.
+Relative to the main term this is $O(r^{3/2}/m)$ for exponentially growing $m$.
+
+\paragraph{Competition between supports.}
+Let $\delta=\lambda r-\lfloor\lambda r\rfloor$, $j=\lfloor\lambda r\rfloor+k$,
+and write $\sigma_A,\sigma_B$ for the two standard deviations. Set
+\[
+ T_k=\frac{\sqrt{2\pi r}\,h_j}{m^{r+j}q^r},\qquad
+ U_k=\frac{x^{1+\delta-k}(p/q)^r}{m\sigma_A},\qquad
+ V_k=\frac{y^{\delta-k}}{\sigma_B}.
+\]
+The normalization preserves the sign of the gap. By \eqref{eq:two}
+and \eqref{eq:local}, uniformly for $|k|\le C\log r$,
+\[
+ T_k=U_k\left(1+\frac{P_A(k-\delta-1)}r+o(r^{-1})\right)
+    +V_k\left(1+\frac{P_B(k-\delta)}r+o(r^{-1})\right).
+\]
+
+\clearpage
+The two terms separately have small negative second differences in
+their logarithms. Their sum has a positive contribution from the
+difference of the two geometric ratios. More precisely,
+\begin{align*}
+ T_{k-1}T_{k+1}-T_k^2
+ &=\big(\tau+\tau^{-1}-2+o(1)\big)U_k V_k\\
+ &\quad-\big(\sigma_A^{-2}+o(1)\big)U_k^2/r
+       -\big(\sigma_B^{-2}+o(1)\big)V_k^2/r .
+\end{align*}
+Indeed the pure terms use the second differences of the two quadratics,
+and products of corrections are $O((1+\log r)^4/r^2)$. The mixed term
+uses $U_{k-1}V_{k+1}+V_{k-1}U_{k+1}=(\tau+\tau^{-1})U_kV_k$.
+
+Now $V_k/U_k$ lies between two fixed positive multiples of $\tau^k$.
+Divide by $U_kV_k$ and choose $C>1/\log\tau$. For a sufficiently large
+fixed $K$, the result is positive for $|k|\le\log r/\log\tau-K$ and
+negative for $\log r/\log\tau+K\le |k|\le C\log r$.
+This traps both endpoints of the run as claimed.
+\end{proof}
+
+\section{How large must the factor be?}
+
+\begin{theorem}\label{thm:factor}
+Let $x_1$ minimize $A(u)/u$. The constants in
+Theorem~\ref{thm:uniform} satisfy $\liminf_{s\to\infty} C_s/s\ge x_1/12$.
+\end{theorem}
+\begin{proof}
+At $j=r=s-1$ the location restriction alone forces
+$C_s\ge h_{r-1}h_{r+1}/h_r^2$. Take the tilted $A$ law of mean one
+with standard deviation $\sigma_1$ and choose
+\[
+ m=\left\lceil \frac{x_1(2p_1)^r}{\sqrt{2\pi r}\,\sigma_1}\right\rceil .
+\]
+Normalize the counts to $W_k=2^r h_{r+k}/m^{2r+k}$.
+By \eqref{eq:local}, the $A_m$ term of \eqref{eq:two} contributes
+$x_1^{-k}+o(1)$ for $k=-1,0,1$. The $B$ series begins
+$z/2+z^2/6+\cdots$, so $2^r B^r$ has coefficients $0,1,r/3$
+in degrees $r-1,r,r+1$. Replacing $B$ by $B_m$ changes each by $o(1)$.
+Indeed at $u=1/r$ the absolute difference series is $O(1/m)$
+and $B(u)=(1+O(1/r))/(2r)$. Telescoping as before bounds the scaled
+coefficient error by $O(r^{2+k}/m)$.
+Hence $W_{-1}\to x_1$, $W_0\to2$ and $W_1/r\to1/3$.
+The ratio $W_{-1}W_1/W_0^2$ divided by $s$ tends to $x_1/12$.
+\end{proof}
+
+The location condition matters here. Even if only the two-index bound
+is retained, the factor must have limit inferior at least two.
+Indeed for fixed $\lambda>1$ choose
+$m=\lceil(p/q)^r x\tau^\delta\sigma_B/\sigma_A\rceil$ so $U_0/V_0\to1$.
+The minimum of the three ratios at $k=-1,0,1$ tends to
+$1+((\tau-1)/(\tau+1))^2$ by the mixed term above.
+Now let $\lambda\downarrow1$, so $\tau\to\infty$.
 
 \small
 \begin{thebibliography}{9}

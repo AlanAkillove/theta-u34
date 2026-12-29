@@ -1,8 +1,8 @@
 # Flat counts of generalized theta graphs
 
-[Read the twenty-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the 23-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.8 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
+**Research draft 1.9 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
 
 For $s$ internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -31,15 +31,44 @@ pair in this range can fail together by an arbitrarily large factor.
 * Theorem 13 (pages 19–20) gives a uniform converse. For arbitrary lengths
   there is a constant $C_s$ depending only on $s$ such that
   $h_{j-1}h_{j+1}>C_s h_j^2$ holds at most twice, at adjacent indices
-  in the stated range. This does **not** bound the number of ordinary
-  failures by two. [UniformTools.lean](formalization/UniformTools.lean)
-  checks auxiliary lemmas. The full converse, the general growth exponent
-  formula and the fixed-ratio sign analysis are paper proofs.
+  in the stated range. [HighCorank.lean](formalization/HighCorank.lean)
+  proves the bound $h_{j-1}h_{j+1}\le s(s-1)h_j^2$ for $j\ge s-1$
+  by weighted double counting. [UniformTools.lean](formalization/UniformTools.lean)
+  checks the adjacent-index lemma. The low-corank comparison, general
+  growth exponent formula and fixed-ratio sign analysis are paper proofs.
 
 For example, the five lengths below give negative gaps at both 2 and 3.
 
 ~~~sh
 python checks/many_paths.py 1000 1000 1000 100 1 --through 3
+~~~
+
+## Arbitrarily long runs of ordinary failures
+
+For $r$ paths of length $2^r$ and one direct edge, **the number of
+consecutive failures is unbounded** as $r$ grows. Theorem 14 (pages 21–23)
+locates a maximal run above $s-2$ and proves that its length is
+$2\log r/\log\tau+O(1)$ for a fixed $\tau>1$. The theorem also treats
+a range of exponential growth rates. Theorem 15 shows that the factor
+$C_s$ in Theorem 13 must grow at least linearly with $s$.
+
+The direct edge splits cyclic complements into two families with different
+local growth rates. [DirectPowers.lean](formalization/DirectPowers.lean)
+proves their exact generating formula. [RunExample.lean](formalization/RunExample.lean)
+proves the three strict inequalities at coranks 7, 8 and 9 for $r=8$.
+The asymptotic arguments of Theorems 14 and 15 remain paper proofs.
+
+| Long paths | Common length | Failures through corank $2r$ |
+|---:|---:|---|
+| 8 | $2^8$ | 7–9 |
+| 20 | $2^{20}$ | 21–25 |
+| 40 | $2^{40}$ | 45–50 |
+| 64 | $2^{64}$ | 74–80 |
+
+Reproduce a row with exact integer arithmetic, for example
+
+~~~sh
+python checks/runs.py 20
 ~~~
 
 ## The first failure for any fixed fourth length
@@ -229,7 +258,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 96 modules and audits 208 dependency reports,
+The checker compiles 101 modules and audits 219 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -307,6 +336,7 @@ python checks/critical.py
 python checks/threshold.py
 python checks/phase.py
 python checks/many_paths.py
+python checks/runs.py
 ~~~
 
 The first two scripts compare labelled enumeration and occupancy counts,
@@ -315,7 +345,7 @@ The third reconstructs 19,390 rows and checks the central bounds.
 The fourth tests 11,152 rows across 33 ordered profiles, comparing
 each phase separately. The fifth checks the corank-two formula against
 independent counts and tests both threshold transitions. The sixth checks the threshold
-algorithm on selected lengths up to $10^{40}$. The last two check the ray search and general support counts. The samples overlap. No finite test is used to
+algorithm on selected lengths up to $10^{40}$. The remaining scripts check the ray search, general support counts and the two powers via a coefficient recurrence. The samples overlap. No finite test is used to
 deduce an unbounded inequality.
 
 ## Build the paper
