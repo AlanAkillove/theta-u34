@@ -6,9 +6,9 @@ def Shape (f : Int → Int) :=
     p+x*(q+x*(r+x*(s+x*(t+x*(u+x*(v+x*(w+x*(y-x*z))))))))
 
 set_option maxHeartbeats 1200000 in
-theorem three_changes (f : Int → Int) (shape : Shape f)
+theorem weak_changes (f : Int → Int) (shape : Shape f)
     (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d)
-    (fa : f a<0) (fb : 0≤f b) (fc : f c<0) : f d<0 := by
+    (fa : f a<0) (fb : 0≤f b) (fc : f c≤0) : f d<0 := by
   obtain ⟨A,B,C,D,hA,hB,hC,hD,h⟩ := weights a b c d ha hab hbc hcd
   let m := moment a b c d A B C D
   obtain ⟨lo,e6,e7,e8,e9⟩ := h
@@ -34,11 +34,16 @@ theorem three_changes (f : Int → Int) (shape : Shape f)
   have := Int.mul_pos hz (show 0<m 9 from e9)
   have := Int.mul_neg_of_pos_of_neg hA fa
   have := Int.mul_nonneg (Int.le_of_lt hB) fb
-  have := Int.mul_neg_of_pos_of_neg hC fc
+  have := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt hC) fc
   apply Int.lt_of_not_ge
   intro hd
   have := Int.mul_nonneg (Int.le_of_lt hD) hd
   omega
+
+theorem three_changes (f : Int → Int) (shape : Shape f)
+    (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d)
+    (fa : f a<0) (fb : 0≤f b) (fc : f c<0) : f d<0 := by
+  exact weak_changes f shape a b c d ha hab hbc hcd fa fb (Int.le_of_lt fc)
 
 #print axioms three_changes
 end Paired.Band.Critical.Ray

@@ -1,8 +1,8 @@
 # Four paths and one exceptional index
 
-[Read the thirteen-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the fifteen-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.6 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.7 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
 
 For a graph made of four internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -92,6 +92,33 @@ failure set consists of $2\le x\le17$ and $x\ge392$.
 The command above limits bisection to the
 sufficient condition in Theorem 7.
 
+### A finite test for every ray
+
+Theorem 9 on page 15 gives an exact test at any fourth length.
+For $g(x)=144\Delta_2(x)/x^6$, the strictly rising integer steps form
+one finite interval $[p,q)$ (use $p=q=1$ if empty).
+Failure is permanent once it starts exactly when $g(p)\ge0$ or $g(q)<0$.
+Otherwise it returns after a recovery. This gives three changes when
+$g(1)\ge0$ and two if the first point already fails.
+See [the chord argument](formalization/Chord.lean),
+[the interval proof](formalization/Ascent.lean) and
+[the classification](formalization/Phase.lean).
+
+The [exact rational search](checks/phase.py) finds all failing intervals
+by bisection. It is tested separately from the Lean proof of the criterion.
+
+~~~sh
+python checks/phase.py 1 20 20 100
+~~~
+
+[Heron.lean](formalization/Heron.lean) identifies the sufficient condition
+of Theorem 7 with the triangle inequalities for the reciprocal square roots
+of the speeds, using squared lengths. [Geometry.lean](formalization/Geometry.lean)
+links the four-path homogeneous term to the same Heron expression and packages
+the finite criterion as `classify`. Pages 14–15 also give paper arguments for
+fixed-ratio dilation with five or more paths at corank two and the large-$d$
+classification when the cubic has simple roots.
+
 ## Which lengths fail at two?
 
 [Critical.failure_iff](formalization/SymmetricGap.lean) decides all four
@@ -173,7 +200,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 82 modules and audits 180 dependency reports,
+The checker compiles 87 modules and audits 191 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 

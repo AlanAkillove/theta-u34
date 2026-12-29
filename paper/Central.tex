@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.6 \quad 29 December 2026}
+\date{Research draft 1.7 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -834,6 +834,118 @@ and \texttt{Variation.lean} prove the discrete sign argument.
 applies it to the graphic gap. \texttt{Return.lean} verifies the four
 strict signs and rules out a single threshold on this ray.
 
+
+\clearpage
+\section{Maximal cyclic sets and the triangle}
+
+Why do four paths give this particular cubic? Write $e_j$ for the elementary
+symmetric functions of four positive lengths and $m=e_4$. Scale the lengths
+by a common factor $N$. At coranks one, two and three the leading terms
+of the counts, with powers of $N$ suppressed, are
+\[
+ m,\qquad me_1/2,\qquad
+ m\left(\frac{\sum a_i^2}{6}+\frac{e_2}{4}\right)
+ +\frac18\sum_{i<j<k}(a_i a_j a_k)^2.
+\]
+Indeed, in a cyclic set meeting every class, start with one label per class.
+The next two labels either go to one class or to distinct classes.
+The factorial denominators record the unordered choices in each class.
+On a proper support every occupied class needs at least two labels.
+At nullity three only three pairs can tie the six labels of an interior
+set. This explains the last sum, which equals $e_3^2-2me_2$.
+Consequently
+\[
+ [N^{10}]\,576\Delta_2=24m\Phi,\qquad
+ \Phi=2m(e_1^2+4e_2)-3e_3^2 .
+\]
+Thus the leading sign depends only on the point in the open simplex
+obtained by dividing all lengths by their sum. On $\Phi=0$ lower terms matter.
+
+\paragraph{More paths.}
+For $s\ge5$ paths the dual is again a parallel extension of $U_{s-1,s}$.
+Indeed a spanning tree keeps one path intact and omits one edge from each
+other path, so its complement selects one edge in each of $s-1$ classes.
+At nullity $j$ a full support uses $s+j-1$ labels, while a proper support
+uses at most $2j$. For $j=1,2,3$ full support now wins strictly.
+The same calculation with $m=\prod a_i$ and no triple sum gives
+\[
+ [N^{2s+2}]\Delta_2=m^2(e_1^2+e_2)/12>0.
+\]
+This proves eventual strict log-concavity at corank two under common
+dilation of fixed positive lengths. It makes no assertion about other coranks.
+
+\paragraph{The triangle.}
+Return to the speeds and notation $a,b,c$ of Section~10. Write
+$\ell=4ac-b^2$. For $u=\sqrt{jk}$, $v=\sqrt{ik}$, $w=\sqrt{ij}$,
+\[
+ \ell=4v^2w^2-(u^2-v^2-w^2)^2
+ =(u+v+w)(-u+v+w)(u-v+w)(u+v-w).
+\]
+Dividing the sides by $\sqrt c$, the hypothesis of Theorem~\ref{thm:rays} becomes the condition that $1/\sqrt i,1/\sqrt j,1/\sqrt k$ form a possibly degenerate triangle. This is a sufficient test.
+On the line of shapes $(ir,jr,kr,1)$ the symmetric polynomial becomes
+\[
+ \Phi=r^3 P(r),\qquad P(r)=-3c^2r^3+2c(a^2+b)r^2+3\ell r+2c .
+\]
+The linear coefficient is three times the signed Heron expression. \texttt{Heron.lean} uses squared sides.
+\texttt{Geometry.lean} verifies the four-path homogenization, triple sum
+identity and cubic section. The argument for more paths is on paper.
+
+\clearpage
+\section{One cut or a return to failure}
+
+\begin{theorem}\label{thm:criterion}
+Fix any positive integer speeds and fourth length. Set
+$g(x)=144\Delta_2(x)/x^6$ for positive integers $x$.
+The steps with $g(x+1)>g(x)$ form a finite interval $[p,q)$ of integers.
+Take $p=q=1$ if there are none. There is exactly one first failure
+with permanent failure thereafter if and only if
+\[
+ g(p)\ge0\quad\text{or}\quad g(q)<0.
+\]
+There are exactly three changes if and only if
+$g(1)\ge0$ and $g(p)<0\le g(q)$.
+\end{theorem}
+\begin{proof}
+Section~11 gives $g'''<0$ on the positive real axis. Thus the first
+differences are strictly concave, by integrating the third derivative
+over three unit intervals. They eventually become negative. The sequence
+therefore decreases weakly, increases on the indicated steps, then
+decreases weakly to $-\infty$. A recovery occurs exactly when the minimum
+at $p$ is negative and the maximum at $q$ is nonnegative. If the first
+point already fails, recovery gives two changes and its absence gives zero.
+\end{proof}
+
+For a discrete proof, two rising steps separated by a weak descent are
+impossible. Subtract the line joining the ends of that descent from $g$.
+At the four points consisting of the preceding point, the two ends and
+the following point, the signs would be $-,0,0,+$. Multiplication by
+$x^6$ preserves the signs and changes only the free coefficients in
+Section~11 relative to the original polynomial. Its four-point functional
+must be negative, a contradiction. This is the proof in \texttt{Chord.lean},
+\texttt{Ascent.lean} and \texttt{Phase.lean}, packaged as \texttt{classify}
+in \texttt{Geometry.lean}. The script \texttt{checks/phase.py} bisects the
+second differences to find a maximum of the first differences, then
+bisects each monotone piece. Its implementation is not formally verified.
+
+\paragraph{A criterion from the speeds alone for large $d$.}
+Suppose the cubic $P$ has no repeated roots. For all sufficiently large
+$d$ there are three changes precisely when $\ell<0$ and the discriminant
+of $P$ is positive. Otherwise there is one. Indeed, for $\ell\ge0$ there
+is one positive root by the sign rule. For $\ell<0$ there are no negative
+roots, so the discriminant distinguishes one from three positive roots.
+
+To justify passage to integers put $x=rd$. Then
+$144\Delta_2(rd)/d^{10}$ converges coefficientwise to $6cr^6P(r)$.
+On any compact positive interval this also gives uniform convergence of
+the first derivatives. Each simple positive root therefore has a fixed
+neighborhood with one monotone crossing, and there are no others on
+the compact interval away from these neighborhoods. Near zero the
+coefficients below degree six are nonnegative by Section~11 and the
+sixth tends to $12c^2>0$. The higher coefficients are bounded, giving
+uniform positivity there. At infinity the ninth coefficient tends to
+$-18c^3<0$ and dominates uniformly. Each intervening sign interval
+contains a grid point of mesh $1/d$ for large $d$. This asymptotic
+argument is on paper. The finite test also covers repeated roots.
 
 \small
 \begin{thebibliography}{9}
