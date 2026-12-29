@@ -11,33 +11,29 @@
 \newcommand{\BB}{\mathcal B}
 \newcommand{\MX}{\mathcal M}
 \newcommand{\HH}{\mathcal H}
-\hypersetup{pdftitle={Four paths and one exceptional index},pdfauthor={Jianqiu Zheng}}
-\title{Four paths and one exceptional index\\[3pt]
-\large Central coefficients of four-class union blocks}
+\hypersetup{pdftitle={Flat counts of generalized theta graphs},pdfauthor={Jianqiu Zheng}}
+\title{Flat counts of generalized theta graphs\\[3pt]
+\large Four-path log-concavity and failures at prescribed coranks}
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.7 \quad 29 December 2026}
+\date{Research draft 1.8 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the graphic matroid of a generalized theta graph with four paths,
-we prove log-concavity of the flat counts at every positive corank
-except possibly two. We group pairs of cyclic sets in the dual by
-their labelled union. Only unions with class sizes $1,3,3,3$ can give
-a negative central difference, and their contribution is exactly $-27$
-at index two. The proof uses the fact that the multiplicity in a product
-of three symmetric chains can increase by at most one at each step.
-At corank two we give a quadratic test in the product of the path lengths.
-For $(n,n,n,d)$ the first failure grows as $8.368027966\ldots$ times $d$.
-We determine its step sizes and offset densities. Along unequal rays
-the failure status changes at most three times, and this bound is sharp.
+For four paths, flat counts are log-concave except possibly at corank
+two. A single type of labelled union accounts for the obstruction.
+For $(n,n,n,d)$ we locate the first failure and determine its step sizes.
+For $s$ paths every corank from $2$ to $s-2$ can fail by an arbitrarily
+large factor. For arbitrary lengths, violations beyond a factor depending only
+on $s$ occur at most twice, at consecutive coranks. Every consecutive
+pair in this range is attainable (Theorem~\ref{thm:uniform}).
 \end{abstract}
 
 Larson's counterexample to log-concavity of flat counts has path
 lengths $(1,26,26,26)$~\cite{L}. Divoux, Larson, Lowen and Wang
 give the example $(1,25,26,26)$~\cite[Example~2.2]{DLLW}.
-We determine which indices can fail and give a symmetric criterion
+For four paths we determine which indices can fail and give a symmetric criterion
 for deciding the sign at corank two for any four positive lengths.
 
 \section{Statement and reduction}
@@ -946,6 +942,294 @@ uniform positivity there. At infinity the ninth coefficient tends to
 $-18c^3<0$ and dominates uniformly. Each intervening sign interval
 contains a grid point of mesh $1/d$ for large $d$. This asymptotic
 argument is on paper. The finite test also covers repeated roots.
+
+\clearpage
+\section{Which paths grow?}
+
+Let $s$ be the number of paths. As in Section~12, the dual is a parallel
+extension of $U_{s-1,s}$. For a cyclic set of nullity $j$, write $x_i$ for
+the number of labels in class $i$. There are two possibilities:
+\begin{itemize}
+\item On full support, $x_i\ge1$ and $\sum_i(x_i-1)=j-1$.
+\item On a proper support, each nonzero $x_i$ is at least two and
+$\sum_i(x_i-1)_+=j$.
+\end{itemize}
+Each occupancy contributes $\prod_i\binom{m_i}{x_i}$.
+We first allow the path lengths to vary without converging ratios.
+
+\begin{theorem}\label{thm:moving}
+Fix a nonempty list of positive path lengths. Add $r\ge3$ paths of
+lengths at least $n$ and total length at most $Ln$, with $L$ fixed.
+Uniformly in these lengths, as $n\to\infty$,
+\[
+ \frac{h_{r-2}h_r}{h_{r-1}^2}=\Theta(n).
+\]
+Consequently, for each $s\ge4$ and each $2\le j\le s-2$, some $s$-path
+graphs violate log-concavity at corank $j$ by arbitrarily large factors.
+\end{theorem}
+
+\begin{proof}
+The number of selected labels in the growing classes is at most
+$r+j-1$ on full support, and at most $2j$ on proper support.
+For fixed $j$, selecting $k$ of the growing labels gives $O(n^k)$
+possibilities. A prescribed occupancy using $k$ such labels gives
+$\Theta(n^k)$ possibilities whenever the fixed classes can supply
+their required labels.
+
+For $j=r-2$, take a pair in $r-3$ growing classes and one label in
+every remaining class. For $j=r-1$, take a pair in $r-2$ growing
+classes and one in each remaining class. For $j=r$, take a pair in
+every growing class and leave the fixed classes empty. This last
+support is proper precisely because there is a fixed class. Thus
+\[
+ h_{r-2}=\Theta(n^{2r-3}),\qquad h_{r-1}=\Theta(n^{2r-2}),
+ \qquad h_r=\Theta(n^{2r}).
+\]
+The two neighbors together gain one power of $n$ over the square.
+For the last assertion take $r=j+1$ and $s-r$ fixed paths of length one.
+\end{proof}
+
+\paragraph{A finite bound.}
+If $S$ is the sum of the fixed lengths, at most
+$2^S(Ln+1)^{2r-2}$ sets contribute to $h_{r-1}$: record a subset in
+increasing order, padded with zeros. For $n\ge2$, each prescribed pair
+has at least $n^2/4$ choices. Hence the ratio exceeds any integer $M\ge1$
+as soon as
+\[
+ n>M\left(4^r(L+1)^{2r-2}2^S\right)^2.
+\]
+This bound favors a short counting proof over a small threshold.
+\texttt{ManyPaths.lean} proves the occupancy formula from labelled graphic
+flats, and \texttt{MovingPaths.lean} proves this sufficient bound.
+\texttt{DoubleLoss.lean} gives the realization for every stated $s,j$.
+
+\clearpage
+\section{A degree formula and two consecutive failures}
+
+For $s\ge2$ let the integer lengths satisfy $m_i(t)=\Theta(t^{\alpha_i})$,
+where $\alpha_1\ge\cdots\ge\alpha_s\ge0$ and $\alpha_1>0$.
+All coranks in this section are fixed as $t$ grows. Define
+\[
+ C=\sum_{i=2}^s\alpha_i,\qquad
+ W_j=\sum_{i=1}^{\min(j,s-1)}(2\alpha_i-\alpha_1)_+ .
+\]
+
+\begin{theorem}\label{thm:degrees}
+For $j\ge1$ we have $h_j=\Theta(t^{D_j})$, where
+\[
+ \boxed{D_j=j\alpha_1+\max(C,W_j).}
+\]
+The ratio $h_{j-1}h_{j+1}/h_j^2$ diverges to infinity exactly when
+$D_{j-1}+D_{j+1}>2D_j$, with $D_0=0$. This occurs at at most two
+indices, which must be consecutive if both occur. The bound is attained.
+\end{theorem}
+
+\begin{proof}
+On full support choose one label per class, then put all $j-1$ extras
+in a fastest class. This maximizes the exponent at $j\alpha_1+C$.
+On proper support an occupied class first requires a pair. With $l$
+occupied classes, use the $l$ fastest, and put all $j-l$ extra labels in
+the first. The exponent is at most
+\[
+ 2\sum_{i=1}^l\alpha_i+(j-l)\alpha_1
+ = j\alpha_1+\sum_{i=1}^l(2\alpha_i-\alpha_1).
+\]
+The gains decrease, so keep just the positive ones up to the support
+limit. All classes used for these pairs grow, so the optimum is attainable.
+The number of profiles is bounded independently of $t$ and all counts
+are nonnegative. This proves the formula, including bounded classes of
+length one.
+
+The increments of $W_j$ are nonnegative and nonincreasing. If $m$ is
+the first positive index with $W_m>C$, the maximum is constant before
+$m$ and agrees with $W$ from $m$ on. Strict positive second differences
+at $j\ge2$ can therefore occur only at $m-1,m$. If no such $m$ exists
+there are none. At $j=1$ use $W_2\le2W_1$ and $D_0=0$.
+
+For sharpness take $r\ge3$ paths of length $t^4$, one of length $t^3$
+and any nonempty fixed list. Here $C=4r-1$, $W_{r-1}=4r-4$,
+$W_r=4r$ and $W_{r+1}=4r+2$. The four successive exponents are
+\[
+ (D_{r-2},D_{r-1},D_r,D_{r+1})=(8r-9,8r-5,8r,8r+6).
+\]
+Thus both ratios at $r-1,r$ grow as $\Theta(t)$.
+\end{proof}
+
+\paragraph{Scope.}
+This restricts divergent ratios, not all failures. For every
+$2\le j\le s-3$ the example with $r=j+1$ realizes both $j$ and $j+1$.
+\texttt{PowerPaths.lean} proves both inequalities for every prescribed
+factor and all sufficiently large integer $t$. The general exponent
+formula and its upper bound on the number of divergent ratios are paper
+arguments.
+
+\clearpage
+\section{The fixed-ratio case with a nonempty fixed tail}
+
+Suppose $r\ge3$ paths have lengths $a_1n,\ldots,a_rn$ for positive integer
+speeds, and let $B$ be the product of the remaining fixed lengths.
+Assume there is at least one fixed path. Write
+\[
+ A(z)=\prod_{i=1}^r\sum_{k\ge0}\frac{a_i^{k+1}z^k}{(k+1)!},
+ \qquad
+ Q(z)=\prod_{i=1}^r\sum_{k\ge0}\frac{a_i^{k+2}z^k}{(k+2)!},
+ \qquad E=\sum_{i=1}^r\prod_{l\ne i}\frac{a_l^2}{2}.
+\]
+Write $A_k,Q_k$ for the coefficients. Among all profiles, those of
+maximal degree in $n$ give the following leading coefficients of $h_j$:
+\[
+ \begin{array}{c|c|c}
+  j & \deg_n h_j & \text{leading coefficient}\\ \hline
+  1\le j\le r-2 & r+j-1 & B A_{j-1}\\
+  r-1 & 2r-2 & B A_{r-2}+E\\
+  j\ge r & r+j & Q_{j-r}
+ \end{array}
+\]
+Indeed, in the first row each fixed class contributes a singleton.
+At the tie, proper support adds exactly $r-1$ growing pairs. In the last
+row all growing classes contain at least two labels and all fixed
+classes are empty. The entries follow from the leading coefficient
+$a^k/k!$ of $\binom{an}{k}$.
+
+\begin{theorem}\label{thm:fixedtail}
+For each fixed $j\ge1$ outside $\{r-2,r-1\}$, $\Delta_j$ is eventually
+strictly positive. It is eventually negative at $r-1$. At $r-2$ it is
+eventually positive if $r=3$. For $r\ge4$ its eventual sign at $r-2$
+is the sign of
+\[
+ B(A_{r-3}^2-A_{r-4}A_{r-2})-A_{r-4}E
+\]
+whenever this expression is nonzero.
+\end{theorem}
+
+\begin{proof}
+Both coefficient sequences are strictly log-concave. Each factor
+has strictly decreasing consecutive ratios. For a positive sequence $u$
+extended by zero below zero, the matrix $(u_{j-i})_{i,j\ge0}$ therefore
+has nonnegative two-row, two-column minors, by comparing products of
+ratios. Matrix multiplication implements convolution. By Cauchy--Binet
+the adjacent minors in rows $0,1$ and columns $k,k+1$ stay strictly
+positive: the intermediate columns $0,1$ already give a positive term.
+All sums here are finite by triangularity.
+
+Now use the table at three consecutive indices. At $j=1$ and $j=r$
+the square has strictly larger degree. At $r-1$ use
+Theorem~\ref{thm:moving}. At $r-2\ge2$ subtract the two leading
+products and divide by $B$. All remaining cases follow from the strict
+coefficient inequalities.
+\end{proof}
+
+This last theorem is on paper. It is pointwise in the corank and does
+not give one cutoff simultaneously for all growing coranks.
+
+\clearpage
+\section{A uniform bound for arbitrary lengths}
+
+The two-position restriction has a finite version. It needs no assumption
+on the relative growth of the paths or on the size of the corank.
+
+\begin{theorem}\label{thm:uniform}
+For each $s\ge2$ there is a finite constant $C_s$ such that for every
+choice of $s$ positive path lengths the set
+\[
+ \{j\ge1:h_{j-1}h_{j+1}>C_s h_j^2\}
+\]
+lies in $[2,s-2]$ and contains at most two integers. If there are two,
+they are consecutive. Every such pair occurs for $s\ge5$.
+\end{theorem}
+
+\begin{proof}
+At corank one, each flat of corank two is the intersection of two
+distinct hyperplanes: extend a basis of the flat to a basis of the
+matroid and omit either of the two new elements before taking closure.
+Hence $h_2\le\binom{h_1}{2}$. If the rank is less than two, $h_2=0$.
+
+\paragraph{Low coranks.}
+Order the lengths $m_1=M\ge m_2\ge\cdots\ge m_s$. Suppose $M\ge2s$.
+Set
+\[
+ B=\prod_{i=2}^s m_i,\qquad
+ V_j=\prod_{i=1}^{j}\max(1,m_i^2/M),\qquad
+ H_j=M^j\max(B,V_j)\qquad(1\le j\le s-1).
+\]
+We claim $c_s H_j\le h_j\le b_s H_j$ with
+$c_s=(2^s s!\,4^s)^{-1}$ and $b_s=(s+1)^s$.
+On full support, one choice per class and $j-1$ extra choices
+cost at most $M^jB$ per occupancy. On proper support with $l$ occupied
+classes the bound is $M^{j-l}\prod_{i=1}^l m_i^2\le M^j V_j$.
+There are at most $(s+1)^s$ occupancies.
+
+For the lower bound on full support, take $j$ labels in the first class
+and one in each other class. For proper support take the first $l$
+classes with $l\le j$ maximal such that $m_l^2>M$. Take a pair in each
+and put all $j-l$ extras in the first. Such an $l$ exists and every
+chosen class has length at least two. The first class needs at most $s$
+labels. Use $\binom{M}{k}\ge(M/2)^k/k!$ there and
+$\binom{m}{2}\ge m^2/4$ elsewhere.
+
+The factors of $V$ are nonincreasing and at least one. Thus $V$ is
+nondecreasing and log-concave. For $2\le j\le s-2$ a violation
+$H_{j-1}H_{j+1}>H_j^2$ requires
+\[
+ V_{j-1}<B<V_{j+1}.
+\]
+Indeed, otherwise all three values use the same branch of the maximum.
+Two indices separated by at least two cannot both satisfy this strict
+condition. Outside these positions the ratio is at most $(b_s/c_s)^2$.
+When $M<2s$ there are fewer than $2s^2$ edges, so the trivial bound
+$2^{4s^2}$ suffices. Every corank up to the rank is attained by taking
+closures of subsets of a basis.
+
+\clearpage
+\paragraph{High coranks.}
+Write $E=\sum_i m_i$. Consider $j\ge s-1$ with $h_{j+1}>0$ and put
+$R=E-j-s+2$. Since the rank is $E-s+1$, we have $R\ge2$.
+We double-count two different operations on labelled cyclic sets.
+
+First start with a set $X$ of nullity $j-1$. It has at most $j+s-2$
+labels, leaving at least $R$ choices of a missing label. Let $A$ of the
+missing labels lie in occupied classes and $U$ in empty classes.
+\begin{itemize}
+\item Add one label to an occupied class. These $A$ extensions preserve
+the support and increase nullity by one.
+\item If any classes are empty, add one label in \emph{each} of them.
+The local excesses stay unchanged and full support contributes one new
+unit of nullity. The number of choices is the product of the lengths
+of the empty classes, at least their maximum and hence at least $U/s$.
+\end{itemize}
+Give the second operation weight $s$. Each source sends weight at least
+$A+U\ge R$. A target of nullity $j$ has at most $j+s-1$ predecessors
+of the first kind. For the second kind the removed labels are determined
+by a subset of its singleton classes. Therefore
+\[
+ R h_{j-1}\le (j+s-1+s2^s)h_j .
+\]
+
+Now start at nullity $j+1$ and remove a label without changing support.
+On full support, every label in a class of size at least two is removable.
+There are at least $j$ such labels. On proper support of size $l$,
+avoid the classes of size two. This leaves at least
+$j+1+l-2l\ge j+2-s$ choices. In either case the resulting set is cyclic
+of nullity $j$. The inverse operation has at most $E-j$ choices, so
+\[
+ (j+2-s)h_{j+1}\le (E-j)h_j .
+\]
+Combining these bounds and using $E-j=R+s-2\le sR$ gives
+\[
+ h_{j-1}h_{j+1}\le s(2s-2+s2^s)h_j^2 .
+\]
+Take $C_s$ to be the maximum of this constant and the two low-corank
+bounds. The examples of Theorem~\ref{thm:degrees} eventually exceed
+$C_s$ at both prescribed positions, proving sharpness.
+\end{proof}
+
+\paragraph{Verification and limitations.}
+\texttt{UniformTools.lean} verifies the nullity shift on filling empty
+classes, the removal budget and the adjacent-index lemma for integer
+weights (fractions can be cleared by common scaling). The full double
+count and weight comparison in Theorem~\ref{thm:uniform} are paper
+arguments. The constant is deliberately coarse. The theorem does not
+rule out additional violations with ratio between one and $C_s$.
 
 \small
 \begin{thebibliography}{9}

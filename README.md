@@ -1,17 +1,46 @@
-# Four paths and one exceptional index
+# Flat counts of generalized theta graphs
 
-[Read the fifteen-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the twenty-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.7 · 29 December 2026 · Graphic flat counts and the four-class theorem proved in Lean 4**
+**Research draft 1.8 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
 
-For a graph made of four internally disjoint paths between two vertices,
+For $s$ internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
-gives a proof of $h_k^2 \ge h_{k-1}h_{k+1}$ for every positive $k$ except
+proves for $s=4$ that $h_k^2 \ge h_{k-1}h_{k+1}$ for every positive $k$ except
 possibly two. Theorems 3 and 4 on pages 7–8 decide the sign at two and give the threshold for a path of length two. Theorem 5 on pages 8–10 treats every positive fourth length in the family $(n,n,n,d)$.
 
 **Jianqiu Zheng**
 
 School of Mathematics and Big Data, Chongqing University of Education, Chongqing, China
+
+## Arbitrary path counts
+
+For every $s\ge4$ and every $2\le j\le s-2$, some $s$-path graphs have
+$h_{j-1}h_{j+1}>M h_j^2$ for any prescribed positive integer $M$.
+The choice of graph may depend on $j$ and $M$. In fact, every consecutive
+pair in this range can fail together by an arbitrarily large factor.
+
+* [ManyPaths.lean](formalization/ManyPaths.lean) extends the occupancy count
+  to any list of positive path lengths using the graphic flat definition.
+* [MovingPaths.lean](formalization/MovingPaths.lean) proves the quantitative
+  construction in Theorem 10 (page 16). Grow $j+1$ paths at comparable
+  rates and keep the remaining paths fixed.
+* [PowerPaths.lean](formalization/PowerPaths.lean) proves simultaneous failure
+  at $j,j+1$ for all sufficiently large integers $t$. Take $j+1$ paths of
+  length $t^4$, one of length $t^3$ and any nonempty fixed tail.
+* Theorem 13 (pages 19–20) gives a uniform converse. For arbitrary lengths
+  there is a constant $C_s$ depending only on $s$ such that
+  $h_{j-1}h_{j+1}>C_s h_j^2$ holds at most twice, at adjacent indices
+  in the stated range. This does **not** bound the number of ordinary
+  failures by two. [UniformTools.lean](formalization/UniformTools.lean)
+  checks auxiliary lemmas. The full converse, the general growth exponent
+  formula and the fixed-ratio sign analysis are paper proofs.
+
+For example, the five lengths below give negative gaps at both 2 and 3.
+
+~~~sh
+python checks/many_paths.py 1000 1000 1000 100 1 --through 3
+~~~
 
 ## The first failure for any fixed fourth length
 
@@ -200,7 +229,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 87 modules and audits 191 dependency reports,
+The checker compiles 96 modules and audits 208 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 
@@ -276,6 +305,8 @@ python checks/check_central.py
 python checks/check_routing.py
 python checks/critical.py
 python checks/threshold.py
+python checks/phase.py
+python checks/many_paths.py
 ~~~
 
 The first two scripts compare labelled enumeration and occupancy counts,
@@ -284,7 +315,7 @@ The third reconstructs 19,390 rows and checks the central bounds.
 The fourth tests 11,152 rows across 33 ordered profiles, comparing
 each phase separately. The fifth checks the corank-two formula against
 independent counts and tests both threshold transitions. The sixth checks the threshold
-algorithm on selected lengths up to $10^{40}$. The samples overlap. No finite test is used to
+algorithm on selected lengths up to $10^{40}$. The last two check the ray search and general support counts. The samples overlap. No finite test is used to
 deduce an unbounded inequality.
 
 ## Build the paper

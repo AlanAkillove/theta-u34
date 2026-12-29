@@ -22,6 +22,7 @@ jobs:
           python checks/critical.py
           python checks/threshold.py
           python checks/phase.py
+          python checks/many_paths.py
           git diff --exit-code
   lean:
     runs-on: ubuntu-latest
