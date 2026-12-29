@@ -2,7 +2,7 @@
 
 [Read the 23-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean proof status](formalization/Graphic.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 1.9 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
+**Research draft 1.9.1 · 29 December 2026 · Four-path theorem and arbitrary-path constructions in Lean 4**
 
 For $s$ internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -32,8 +32,9 @@ pair in this range can fail together by an arbitrarily large factor.
   there is a constant $C_s$ depending only on $s$ such that
   $h_{j-1}h_{j+1}>C_s h_j^2$ holds at most twice, at adjacent indices
   in the stated range. [HighCorank.lean](formalization/HighCorank.lean)
-  proves the bound $h_{j-1}h_{j+1}\le s(s-1)h_j^2$ for $j\ge s-1$
-  by weighted double counting. [UniformTools.lean](formalization/UniformTools.lean)
+  counts extensions and deletions. [LinearBound.lean](formalization/LinearBound.lean)
+  assigns deletion weights depending on dual rank to prove
+  $h_{j-1}h_{j+1}\le (2s-2)h_j^2$ for $j\ge s-1$. [UniformTools.lean](formalization/UniformTools.lean)
   checks the adjacent-index lemma. The low-corank comparison, general
   growth exponent formula and fixed-ratio sign analysis are paper proofs.
 
@@ -49,8 +50,9 @@ For $r$ paths of length $2^r$ and one direct edge, **the number of
 consecutive failures is unbounded** as $r$ grows. Theorem 14 (pages 21–23)
 locates a maximal run above $s-2$ and proves that its length is
 $2\log r/\log\tau+O(1)$ for a fixed $\tau>1$. The theorem also treats
-a range of exponential growth rates. Theorem 15 shows that the factor
-$C_s$ in Theorem 13 must grow at least linearly with $s$.
+a range of exponential growth rates. Theorem 15 proves that the worst ratio for $j\ge s-1$
+grows **linearly** with $s$. This forces the factor $C_s$ in Theorem 13
+to grow at least linearly. Its optimal order over all coranks is open.
 
 The direct edge splits cyclic complements into two families with different
 local growth rates. [DirectPowers.lean](formalization/DirectPowers.lean)
@@ -258,7 +260,7 @@ The global sign at two can vary with the lengths.
 Run the following with Python 3.12 and Lean 4.31.0. The checker builds
 all modules from source in a temporary directory using Lean's bundled
 libraries. Set the environment variable LEAN to select a specific executable.
-The checker compiles 101 modules and audits 219 dependency reports,
+The checker compiles 102 modules and audits 221 dependency reports,
 including the final theorem. It accepts only `propext`, `Classical.choice`
 and `Quot.sound` in those reports.
 

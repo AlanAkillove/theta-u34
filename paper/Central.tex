@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 1.9 \quad 29 December 2026}
+\date{Research draft 1.9.1 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1209,28 +1209,35 @@ Thus
 \]
 
 Now start at nullity $j+1$ and remove a label without changing support.
-On full support, every label in a class of size at least two is removable.
-There are at least $j$ such labels. On proper support of size $l$,
-avoid the classes of size two. This leaves at least
-$j+1+l-2l\ge j+2-s$ choices. In either case the resulting set is cyclic
-of nullity $j$. The inverse operation has at most $E-j$ choices, so
+Put $D=j+2-s\ge1$ and $d=s-1-l$, where $l$ is the rank of the cyclic
+set in the dual. On full support $d=0$. Every label in a class of size
+at least two is removable, giving at least $j\ge D$ choices.
+On proper support there are $l$ occupied classes. Avoiding classes of
+size two leaves at least $j+1+l-2l=D+d$ choices.
+The resulting set is cyclic of nullity $j$, with unchanged $d$.
+The inverse operation has at most $E-j-l=R-1+d$ choices.
+Ignoring $d$ gives $(j+2-s)h_{j+1}\le(E-j)h_j$.
+
+Keeping $d$ gives a stronger uniform bound. Put $L=2s-2$ and weight each
+removal by $w=\lceil L/(d+1)\rceil$. Since $1\le d+1\le s\le L$,
+we have $1\le w\le L$ and $L\le(d+1)w\le 2L$. Consequently
 \[
- (j+2-s)h_{j+1}\le (E-j)h_j .
+ (D+d)w\ge D-1+L=j+s-1,\qquad
+ (R-1+d)w\le(R-2)L+2L=RL .
 \]
-Multiplying gives
+Counting this same weight at both ends gives
+$(j+s-1)h_{j+1}\le RL h_j$. Together with the first count this proves
 \[
- R(j+2-s) h_{j-1}h_{j+1}\le (j+s-1)(E-j)h_j^2 .
+ h_{j-1}h_{j+1}\le (2s-2)h_j^2 \qquad(j\ge s-1).
 \]
-Since $(E-j)/R=1+(s-2)/R\le s/2$ and $(j+s-1)/(j+2-s)\le 2s-2$,
-we obtain $h_{j-1}h_{j+1}\le s(s-1)h_j^2$.
 Take $C_s$ to be the maximum of this constant and the two low-corank
 bounds. The examples of Theorem~\ref{thm:degrees} eventually exceed
 $C_s$ at both prescribed positions, proving sharpness.
 \end{proof}
 
 \paragraph{Verification and limitations.}
-\texttt{HighCorank.lean} verifies both counts and the high-corank bound
-for graphic flats. \texttt{UniformTools.lean} checks the adjacent-index
+\texttt{HighCorank.lean} verifies the first count and unweighted removal.
+\texttt{LinearBound.lean} proves the weighted bound for graphic flats. \texttt{UniformTools.lean} checks the adjacent-index
 lemma for integer weights. The low-corank comparison remains a paper proof.
 
 \clearpage
@@ -1369,12 +1376,17 @@ This traps both endpoints of the run as claimed.
 \section{How large must the factor be?}
 
 \begin{theorem}\label{thm:factor}
-Let $x_1$ minimize $A(u)/u$. The constants in
-Theorem~\ref{thm:uniform} satisfy $\liminf_{s\to\infty} C_s/s\ge x_1/12$.
+Let $x_1$ minimize $A(u)/u$. Write $K_s$ for the supremum of
+$h_{j-1}h_{j+1}/h_j^2$ over all $s$-path graphs and $j\ge s-1$ with
+$h_j>0$. Then
+\[
+ \liminf_{s\to\infty}K_s/s\ge x_1/12,\qquad K_s\le2s-2,\qquad K_s\le C_s
+\]
+for any choice of constants in Theorem~\ref{thm:uniform}.
 \end{theorem}
 \begin{proof}
-At $j=r=s-1$ the location restriction alone forces
-$C_s\ge h_{r-1}h_{r+1}/h_r^2$. Take the tilted $A$ law of mean one
+The two upper bounds follow from the weighted count and the location
+restriction. For the lower bound take $j=r=s-1$ and the tilted $A$ law of mean one
 with standard deviation $\sigma_1$ and choose
 \[
  m=\left\lceil \frac{x_1(2p_1)^r}{\sqrt{2\pi r}\,\sigma_1}\right\rceil .
