@@ -38,6 +38,10 @@ still depends on the lengths.
 | How do the counts correspond to graphic flats? | [Duality and proof guide](PROOF.md) | [graphic_identity](formalization/Graphic.lean) |
 | Which four lengths give a failure? | [Three counts, p. 7](paper/FourPaths.pdf#page=7) | [failure_iff](formalization/SymmetricGap.lean) |
 
+For a [direct matching of labelled pairs](MOVE.md), follow one label
+through the proof and its inverse. This argument covers the direct-edge
+family. The matching for four arbitrary lengths remains partial.
+
 ## Check the proof
 
 With Python 3.12 and Lean 4.31.0, run this from the repository root.

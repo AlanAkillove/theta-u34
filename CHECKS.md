@@ -11,8 +11,8 @@ python formalization/check.py
 
 The first command checks only [the ordinary four-path proof](PROOF.md).
 The second checks the [partial labelled move](MOVE.md) independently in
-six modules with 21 axiom reports. The last includes all 111 modules
-and 241 axiom reports. This includes
+seven modules with 26 axiom reports. The last includes all 112 modules
+and 246 axiom reports. This includes
 the general-path results, the separate finite examples and the core proof.
 
 ## Independent finite checks

@@ -7,10 +7,11 @@ symmetric chains have a nonnegative central difference. Section 4 finishes
 the direct-edge case. Section 5 handles the remaining unions by charging
 losses to complete pairs of the same degree. Section 6 evaluates the sign.
 
-[A direct move on labelled pairs](MOVE.md) provides an independent
-partial injection. It covers every pair when a class of the union is
-empty. On full unions it isolates two remaining obstructions. This
-construction is separate from the completed comparison below.
+[A reversible matching on labelled pairs](MOVE.md) proves the short-class
+case independently. The matching is complete for unions with an empty
+class or singleton outside the stated exception. When all four sizes
+are at least two, the direct construction remains partial. Section 5 of
+the paper supplies the full comparison in this case.
 
 ## The paired model
 

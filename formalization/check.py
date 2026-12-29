@@ -21,7 +21,7 @@ args = parser.parse_args()
 def proof_modules(move=False):
     """Follow the imports of the requested proof independently of examples."""
     seen = set()
-    pending = ["LabelMove"] if move else ["SymmetricGap", "Graphic", "Theorem", "DirectEdge", "Obstruction"]
+    pending = ["Complement"] if move else ["SymmetricGap", "Graphic", "Theorem", "DirectEdge", "Obstruction"]
     while pending:
         name = pending.pop()
         if name in seen or name == "Init":
@@ -42,7 +42,7 @@ lean = os.environ.get("LEAN", "lean")
 env = dict(os.environ, LEAN=lean)
 with TemporaryDirectory() as build:
     env["LEAN_PATH"] = build
-    modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "LabelMove", "UnionClass", "Product",
+    modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "LabelMove", "Complement", "UnionClass", "Product",
                "SupportSplit", "Convolution", "Factors", "Generating", "CentralPaths",
                "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Bands",
                "Empty", "Inside", "Singleton", "Oriented", "MixedOne", "Layers",
@@ -67,9 +67,9 @@ with TemporaryDirectory() as build:
         sys.exit("Module list differs from source files")
     core = proof_modules()
     direct = proof_modules(move=True)
-    if direct - {"LabelMove", "BlockSum", "ClassSum", "Cyclic", "ClassCover", "UnionPairs"}:
+    if direct - {"Complement", "LabelMove", "BlockSum", "ClassSum", "Cyclic", "ClassCover", "UnionPairs"}:
         sys.exit("Review new dependencies in the labelled move")
-    if "LabelMove" in core:
+    if {"LabelMove","Complement"} & core:
         sys.exit("The partial labelled move is independent of the main theorem")
     if args.core or args.move:
         selected = direct if args.move else core
@@ -80,7 +80,8 @@ with TemporaryDirectory() as build:
         endpoints.clear()
     if not args.core:
         endpoints.update({"Paired.Move." + name for name in
-                          ("tryMove_spec", "move_spec", "injective", "remaining", "covered")})
+                          ("tryMove_spec", "move_spec", "injective", "remaining", "covered",
+                           "paired_spec", "paired_inverse", "short_injection", "attempt_spec", "final_gap")})
     for name in modules:
         proc = subprocess.run([lean, "-o", str(Path(build) / (name + ".olean")),
                                name + ".lean"], cwd=root, env=env,
@@ -93,7 +94,7 @@ with TemporaryDirectory() as build:
             sys.exit("Missing dependency report in " + name)
         audited += len(reports)
         endpoints.difference_update(re.findall(r"\.(\w+)' depends on axioms:", proc.stdout))
-        if name == "LabelMove":
+        if name in {"LabelMove", "Complement"}:
             endpoints.difference_update(re.findall(r"'(Paired\.Move\.\w+)' depends on axioms:", proc.stdout))
         for report in reports:
             extra = {x.strip() for x in report.split(",") if x.strip()} - {
