@@ -1,8 +1,8 @@
 # Flat counts of generalized theta graphs
 
-[Read the 24-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean classification](formalization/Classification.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
+[Read the 25-page PDF](paper/Central.pdf) · [LaTeX source](paper/Central.tex) · [Lean classification](formalization/Classification.lean) · [Theta matroids series](https://github.com/AlanAkillove/theta-matroids)
 
-**Research draft 2.0 · 29 December 2026 · Exact classification of exceptional coranks in Lean 4**
+**Research draft 2.1 · 29 December 2026 · Exact classification of exceptional coranks in Lean 4**
 
 For $s$ internally disjoint paths between two vertices,
 let $h_k$ count flats of corank $k$ in its graphic matroid. The draft
@@ -66,14 +66,19 @@ $2\log r/\log\tau+O(1)$ for a fixed $\tau>1$. The theorem also treats
 a range of exponential growth rates. Theorem 15 proves that the worst ratio for $j\ge s-1$
 grows **linearly** with $s$. Thus the least integer threshold above which
 the entire classification holds at every level has order $\Theta(s)$.
-The optimal leading constant is open.
+Theorem 16 (page 25) reduces the threshold problem to high coranks.
+Let $K_s$ be the supremum of $h_{j-1}h_{j+1}/h_j^2$ with $j\ge s-1$
+and $h_j>0$ over all $s$-path graphs. For sufficiently large $s$ the
+least integer threshold for the classification is $\lceil K_s\rceil$.
+The low-corank separation bound alone needs only a level of order
+$\sqrt{s}$. The optimal leading constant for the full threshold is open.
 
 The direct edge splits cyclic complements into two families with different
 local growth rates. [DirectPowers.lean](formalization/DirectPowers.lean)
 proves their exact generating formula. [RunExample.lean](formalization/RunExample.lean)
 proves the three strict inequalities at coranks 7, 8 and 9 for $r=8$.
-The asymptotic arguments of Theorems 14 and 15, the general growth exponent
-formula and the fixed-ratio sign analysis remain paper proofs.
+Theorems 14–16 rely on paper arguments, as do the general growth exponent
+formula and the fixed-ratio sign analysis. Theorem 13 is formalized in full.
 
 | Long paths | Common length | Failures through corank $2r$ |
 |---:|---:|---|

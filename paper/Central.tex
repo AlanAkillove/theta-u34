@@ -17,7 +17,7 @@
 \author{Jianqiu Zheng\\[3pt]
 \small School of Mathematics and Big Data,\\
 \small Chongqing University of Education, Chongqing, China}
-\date{Research draft 2.0 \quad 29 December 2026}
+\date{Research draft 2.1 \quad 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1488,6 +1488,64 @@ $m=\lceil(p/q)^r x\tau^\delta\sigma_B/\sigma_A\rceil$ so $U_0/V_0\to1$.
 The minimum of the three ratios at $k=-1,0,1$ tends to
 $1+((\tau-1)/(\tau+1))^2$ by the mixed term above.
 Now let $\lambda\downarrow1$, so $\tau\to\infty$.
+
+\clearpage
+\section{The eventual threshold comes from high coranks}
+
+\begin{theorem}\label{thm:reduction}
+For $M-1\ge\max(6e,\sqrt{6es})$, any two exceptional coranks in
+$[1,s-2]$ are consecutive. Here $e=\exp(1)$. Consequently, for all
+sufficiently large $s$, the least integer threshold in
+Theorem~\ref{thm:factor} is $C_s=\lceil K_s\rceil$.
+\end{theorem}
+\begin{proof}
+Use the two products of Section~17 and put $L=M-1$. Its switch argument
+works with this $L$ at any level $M>1$. Suppose $j+2\le k\le s-2$
+are exceptional. Then $j\ge2$, $N\ge k$ and $P_{k+1}>0$, so $N\ge k+1$.
+Write $D=N-k$ and $p=P_{k+1}/P_k$. The necessary mixed term at $k$
+gives $A_{k-2}P_{k+1}>L h_k^2\ge L A_{k-1}P_k$. Hence by
+\eqref{eq:slopes},
+\[
+ p>L\frac{A_{k-1}}{A_{k-2}}\ge L\frac{D+2}{2(k-1)}.
+\]
+
+There are two bounds on $p$. First count extensions of sets contributing
+to $P_k$. Add one label in an occupied class or a pair in an empty one.
+An occupied class of size $b$ has budget $m_i-b$, and an empty class has
+budget $m_i-1$. These budgets sum to $D$. A class of budget $d$ offers
+at most $\binom{d+1}2$ extensions, at most $\binom{D+1}2$ in total.
+Each target admits at least $k+1$ inverse operations, since a pair
+can be removed as a whole and a larger class allows every single deletion.
+Thus $(k+1)p\le D(D+1)/2$, giving $L<D$.
+
+Second, \eqref{eq:switch} gives $P_{j+1}>L A_j$ and
+$A_{k-2}>L P_{k-1}$. This rules out $k=j+2$. For $b=k-j-2\ge1$,
+log-concavity of $P$ and \eqref{eq:slopes} yield
+\[
+ p^b\le\frac{P_{k-1}}{P_{j+1}}<
+ \frac{A_{k-2}}{A_j}\le\prod_{a=j+1}^{k-2}\frac{N}{a}
+ \le\left(\frac{eN}{k-2}\right)^b .
+\]
+The last $b$ integers through $k-2$ have geometric mean at least that
+of all the integers from $1$ to $k-2$, which is at least $(k-2)/e$
+by integrating $\log x$. Hence $L<3eN/(D+2)$. If $N\ge2k$ this gives
+$L<6e$. Otherwise $L<D$ gives $L^2<3eN<6es$. Both are impossible.
+
+By Theorem~\ref{thm:factor}, every integer $M\ge\lceil K_s\rceil$
+satisfies the displayed threshold condition for all sufficiently large $s$.
+High coranks are then excluded by definition of $K_s$ (zero central
+counts are covered by the weighted bound). The empty and two-point
+constructions still work. For $\{j\}$ take $r=j+1$ paths of length $m$
+and $s-r$ direct edges. Only $r-2$ and $r$ could accompany $r-1$.
+At $r-2$, the empty-class argument and \eqref{eq:slopes} give
+$P_{r-1}\le r A_{r-2}/(r-1)$, contradicting \eqref{eq:switch}.
+At $r$, the ratio tends to zero as $m\to\infty$. Indeed,
+$h_{r+1}=O(m^{2r+1})$ since at most $r$ growing classes contribute
+to excess $r+1$, while Section~14 gives
+$h_{r-1}=\Theta(m^{2r-2})$ and $h_r=\Theta(m^{2r})$.
+This proves sufficiency, and necessity follows from $K_s\le C_s$.
+\end{proof}
+This reduction is a paper proof. The limit of $K_s/s$ remains open.
 
 \small
 \begin{thebibliography}{9}
