@@ -10,15 +10,18 @@ import sys
 sys.stdout.reconfigure(encoding="utf8")
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--core", action="store_true",
+subset = parser.add_mutually_exclusive_group()
+subset.add_argument("--move", action="store_true",
+                    help="audit only the independent partial labelled injection")
+subset.add_argument("--core", action="store_true",
                     help="only the four-path proof, including the direct edge and diagonal")
 args = parser.parse_args()
 
 
-def proof_modules():
-    """Follow the ordinary four-path theorem imports, independently of the examples."""
+def proof_modules(move=False):
+    """Follow the imports of the requested proof independently of examples."""
     seen = set()
-    pending = ["SymmetricGap", "Graphic", "Theorem", "DirectEdge", "Obstruction"]
+    pending = ["LabelMove"] if move else ["SymmetricGap", "Graphic", "Theorem", "DirectEdge", "Obstruction"]
     while pending:
         name = pending.pop()
         if name in seen or name == "Init":
@@ -39,7 +42,7 @@ lean = os.environ.get("LEAN", "lean")
 env = dict(os.environ, LEAN=lean)
 with TemporaryDirectory() as build:
     env["LEAN_PATH"] = build
-    modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "UnionClass", "Product",
+    modules = ("UnionPairs", "ClassCover", "Cyclic", "ClassSum", "BlockSum", "LabelMove", "UnionClass", "Product",
                "SupportSplit", "Convolution", "Factors", "Generating", "CentralPaths",
                "ChainCoefficients", "BoundaryChains", "Allocation", "Slots", "Phases", "Bands",
                "Empty", "Inside", "Singleton", "Oriented", "MixedOne", "Layers",
@@ -63,10 +66,21 @@ with TemporaryDirectory() as build:
     if set(modules) != {p.stem for p in root.glob("*.lean")}:
         sys.exit("Module list differs from source files")
     core = proof_modules()
-    if args.core:
-        modules = tuple(name for name in modules if name in core)
+    direct = proof_modules(move=True)
+    if direct - {"LabelMove", "BlockSum", "ClassSum", "Cyclic", "ClassCover", "UnionPairs"}:
+        sys.exit("Review new dependencies in the labelled move")
+    if "LabelMove" in core:
+        sys.exit("The partial labelled move is independent of the main theorem")
+    if args.core or args.move:
+        selected = direct if args.move else core
+        modules = tuple(name for name in modules if name in selected)
     audited = 0
     endpoints = {"four_paths", "graphic_log_concave", "obstruction", "unique_failure", "failure_iff"}
+    if args.move:
+        endpoints.clear()
+    if not args.core:
+        endpoints.update({"Paired.Move." + name for name in
+                          ("tryMove_spec", "move_spec", "injective", "remaining", "covered")})
     for name in modules:
         proc = subprocess.run([lean, "-o", str(Path(build) / (name + ".olean")),
                                name + ".lean"], cwd=root, env=env,
@@ -79,6 +93,8 @@ with TemporaryDirectory() as build:
             sys.exit("Missing dependency report in " + name)
         audited += len(reports)
         endpoints.difference_update(re.findall(r"\.(\w+)' depends on axioms:", proc.stdout))
+        if name == "LabelMove":
+            endpoints.difference_update(re.findall(r"'(Paired\.Move\.\w+)' depends on axioms:", proc.stdout))
         for report in reports:
             extra = {x.strip() for x in report.split(",") if x.strip()} - {
                 "propext", "Classical.choice", "Quot.sound"}

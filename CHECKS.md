@@ -5,11 +5,14 @@ and its bundled libraries. The scripts below are run from the repository root.
 
 ~~~sh
 python formalization/check.py --core
+python formalization/check.py --move
 python formalization/check.py
 ~~~
 
 The first command checks only [the ordinary four-path proof](PROOF.md).
-The second includes all 110 modules and 236 axiom reports. This includes
+The second checks the [partial labelled move](MOVE.md) independently in
+six modules with 21 axiom reports. The last includes all 111 modules
+and 241 axiom reports. This includes
 the general-path results, the separate finite examples and the core proof.
 
 ## Independent finite checks
