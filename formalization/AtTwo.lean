@@ -58,8 +58,6 @@ theorem twice_clean (t : Nat) (ne : t≠3) : Good (dir (dir (op t (sides 1)))) :
       rw [op_one]; exact twice_good 1 0 x
     | 2 =>
       rw [run,run,run]
-      by_cases h : x=0
-      · subst x; decide
       simp [step,orient,dir,sides,test,atom]
       grind
     | 3 => contradiction

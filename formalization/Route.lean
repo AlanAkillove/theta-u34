@@ -120,11 +120,20 @@ def fee (m : Nat) (flip : Bool) : Int :=
 
 theorem share (m : Nat) (pos : 0 < m) (cap : m ≤ 4) :
     (m:Int) * (fee m false + fee m true) = 12 := by
-  have div : m ∣ 12 := by
-    have : m=1 ∨ m=2 ∨ m=3 ∨ m=4 := by omega
-    rcases this with rfl|rfl|rfl|rfl <;> decide
   by_cases h : m=3
   · subst m; rfl
+  -- The equal-direction correction has been separated. All other
+  -- shares are dyadic, so already four copies clear their denominators.
+  have dyadic : m ∣ 4 := by
+    by_cases full : m=4
+    · subst m; exact Nat.dvd_refl _
+    have small : m≤2 := by omega
+    have half : m ∣ 2 := by
+      rcases Nat.eq_or_lt_of_le small with eq|lt
+      · subst m; exact Nat.dvd_refl _
+      · rw [show m=1 by omega]; exact Nat.one_dvd _
+    exact Nat.dvd_trans half ⟨2,rfl⟩
+  have div : m ∣ 12 := Nat.dvd_trans dyadic ⟨3,rfl⟩
   simp only [fee, h, if_false, Bool.false_eq_true, if_true, Int.add_zero]
   exact_mod_cast Nat.mul_div_cancel' div
 
